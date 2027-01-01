@@ -76,7 +76,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
                   alt={project.visual.alt}
                   style={project.visual.objectPosition ? `object-position: ${project.visual.objectPosition}` : undefined}
                   loading="eager"
-                  decoding="async"
+                  decoding="sync"
                 />
               ) : (
                 <MiniPlot kind={project.visual.kind} />

@@ -99,7 +99,7 @@ export const flagshipProjects: FlagshipProject[] = [
     summary:
       "Digital twin and Monte Carlo verifier for autonomous chemistry and biology labs. Plans equipment layouts, validates throughput under realistic resource contention, and replays full execution traces in the browser.",
     overview:
-      "LabForge models automated experimental workflows before hardware is purchased. Albert contributed 24 merged pull requests across the simulation kernel, verification harness, and interactive replay viewer. Designs are evaluated against published laboratory bottlenecks and out-of-sample capital cost bands before entering physical buildout.",
+      "LabForge models automated experimental workflows before hardware is purchased. Albert contributed 24 merged pull requests across the simulation kernel, verification runner, and interactive replay viewer. Designs are evaluated against published laboratory bottlenecks and out-of-sample capital cost bands before entering physical buildout.",
     highlights: [
       "24 merged pull requests covering simulation throughput modeling, verification scoring, and replay inspection.",
       "Matches 4 of 4 published laboratory bottlenecks and lands inside 9 of 12 blind out-of-sample cost bands.",
@@ -551,11 +551,11 @@ export const supportingProjects: SupportingProject[] = [
   },
   {
     name: "cat-alan",
-    domain: "Applied ML",
+    domain: "Audio ML",
     description:
-      "Open-source machine learning utility and experiment repository with 24 GitHub stars.",
+      "Raw-waveform audio classification of domestic cat vocalizations across 10 behavioral intents using a PyTorch M5 architecture.",
     stars: 24,
-    tags: ["Python", "ML"],
+    tags: ["PyTorch", "Audio", "M5 CNN"],
     repoUrl: "https://github.com/dogeplusplus/cat-alan",
   },
   {
@@ -577,10 +577,10 @@ export const supportingProjects: SupportingProject[] = [
   },
   {
     name: "chad-medai",
-    domain: "Biomedical agents",
+    domain: "Local agents",
     description:
-      "Offline biomedical knowledge-graph agent built on Cognee, Kuzu graph storage, and Playwright browser automation.",
-    tags: ["Cognee", "Kuzu", "Playwright"],
+      "Offline UK residential ISP network diagnostics and repair agent built on Cognee, Kuzu graph storage, local oMLX, and Playwright.",
+    tags: ["Cognee", "Kuzu", "oMLX", "Playwright"],
     repoUrl: "https://github.com/dogeplusplus/chad-medai",
   },
   {

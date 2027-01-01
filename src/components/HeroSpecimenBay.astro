@@ -10,7 +10,7 @@ const chartPoints = [
     r: 4.6,
     labelX: 120,
     labelY: 45,
-    status: "Pareto optimal",
+    status: "Pareto",
     accent: true,
   },
   {
@@ -21,7 +21,7 @@ const chartPoints = [
     r: 4.2,
     labelX: 95,
     labelY: 140,
-    status: "Fastest baseline",
+    status: "Baseline",
     accent: false,
   },
   {
@@ -111,7 +111,7 @@ const defaultPoint = chartPoints[0];
             role="button"
             aria-label={`${pt.run.label}: ${pt.run.meanScorePct}% score at ${pt.run.meanLatencyS}s mean latency (${pt.status})`}
             data-model={pt.run.shortLabel}
-            data-detail={`${pt.run.meanScorePct}% score · ${pt.run.meanLatencyS}s/task · ${pt.status}`}
+            data-detail={`${pt.run.meanScorePct}% · ${pt.run.meanLatencyS}s/task · ${pt.status}`}
           >
             <circle cx={pt.cx} cy={pt.cy} r="11" fill={pt.color} opacity="0.12" />
             <circle cx={pt.cx} cy={pt.cy} r={pt.r} fill={pt.color} stroke="#ffffff" stroke-width="1.5" />
@@ -135,7 +135,7 @@ const defaultPoint = chartPoints[0];
       <div class="pareto-readout" data-pareto-readout aria-live="polite">
         <span class="pareto-dot" aria-hidden="true"></span>
         <span>
-          {defaultPoint.run.shortLabel}: {defaultPoint.run.meanScorePct}% score · {defaultPoint.run.meanLatencyS}s/task · {defaultPoint.status}
+          {defaultPoint.run.shortLabel}: {defaultPoint.run.meanScorePct}% · {defaultPoint.run.meanLatencyS}s/task · {defaultPoint.status}
         </span>
       </div>
     </div>
@@ -152,7 +152,7 @@ const defaultPoint = chartPoints[0];
           width="1024"
           height="1024"
           loading="eager"
-          decoding="async"
+          decoding="sync"
         />
       </div>
     </div>
