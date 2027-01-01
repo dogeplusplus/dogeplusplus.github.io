@@ -32,8 +32,8 @@ Static Astro 6.4.2 website deployed via GitHub Actions to GitHub Pages at `https
 - Routes to preserve and upgrade: `/` (homepage with flagship projects and proof), `/resume/` (experience, education, publications, upstream OSS contributions), `/writing/` and `/writing/[...slug]/` (technical articles).
 - New capability: dedicated project case study views or rich interactive/visual proof embedded directly on the site (screenshots, benchmark plots, sanitized standalone interactive HTML report from `research-engineer-bench`, live replay link to LabForge).
 - Private repository boundary: `research-engineer-bench` was scrubbed of personal Tailscale hostnames and published cleanly as a public repository at `https://github.com/dogeplusplus/research-engineer-bench` alongside its embedded interactive HTML report at `/benchmarks/rebench/`.
-- Top-four homepage lead lineup (confirmed by Albert): `research-engineer-bench`, `duo-laguna-adapter`, `cat-alan`, and `FlashCUA Local` (transparently labeled as a local Apple Silicon fork). Supporting flagship systems: `ThriftAttention` (SM80 CUDA kernel fork) and `logd-predictor`. `LabForge` sits under collaborative open-source contributions; `Gradient Atlas` is excluded as non-ML-research work.
-- Do not include `rice-paddy`, `cantonese-live-translate`, `personal-finance-dashboard`, `dnagents`, `bio-hack`, or `gradient-atlas` on the public site.
+- Top-four homepage lead lineup (confirmed by Albert): `research-engineer-bench`, `rice-paddy` (now public v0.1.0 Apache 2.0 release), `duo-laguna-adapter`, and `cat-alan`. Supporting flagship systems: `FlashCUA Local` (local Apple Silicon fork), `ThriftAttention` (SM80 CUDA kernel fork), and `logd-predictor`. `LabForge` sits under collaborative open-source contributions; `Gradient Atlas` is excluded.
+- Do not include `cantonese-live-translate`, `personal-finance-dashboard`, `dnagents`, `bio-hack`, or `gradient-atlas` on the public site.
 - No fabricated metrics, testimonials, or unverified benchmark numbers.
 
 ## Brand Commitments

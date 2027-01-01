@@ -158,8 +158,87 @@ export const flagshipProjects: FlagshipProject[] = [
     ],
   },
   {
-    slug: "duo-laguna",
+    slug: "rice-paddy",
     index: "02",
+    name: "rice-paddy",
+    domain: "Autonomous agent orchestrator",
+    bayMeta: "v0.1.0 Release · Worktree Pipeline",
+    summary:
+      "Autonomous, budget-aware, deterministically verified coding pipeline for local CLI agents. Isolates every task in an ephemeral Git worktree, gates merges with zero-LLM checks and a blind reviewer, and visualizes live progress as a 60fps Three.js rice paddy.",
+    overview:
+      "rice-paddy coordinates local coding CLIs (claude, codex, pi, opencode, and agy) through a six-stage pipeline: Scout proposes prioritized backlog tasks, Implementer builds inside an ephemeral git worktree under a token budget, Conflict Resolver rebases against the latest base branch, Verifier runs deterministic build and test checks with a monotonic test-count floor and protected-path guards, Blind Judge audits raw diffs in a fresh read-only session, and Merge Queue lands small safe diffs or opens GitHub pull requests. SQLite rolling-window quotas throttle spend and host RAM automatically, packaged as a macOS DMG and Linux desktop release under Apache 2.0.",
+    highlights: [
+      "Six-stage isolated Git worktree pipeline (Scout, Implementer, Conflict Resolver, zero-LLM Verifier, Blind Judge, Merge Queue) with optional macOS sandbox-exec write confinement.",
+      "Deterministic verification blocks edits to protected paths (.github/workflows/**, .env*, .rice-paddy/**) and enforces a monotonic passing test-count floor.",
+      "SQLite rolling-window token and RAM throttling shifts first attempts to an economy model at 80% quota and scales parallelism down at 85% host memory.",
+      "60fps Three.js workspace mapping repositories across five procedural 3D terrains and three art styles (Sunlit Painterly, Ukiyo-e Ink & Gold, Kyoto Ceramic Diorama), shipped as Rice Paddy v0.1.0.",
+    ],
+    tags: ["Python", "SQLite", "Three.js", "Git Worktrees", "CLI Agents", "Apache 2.0"],
+    visual: {
+      kind: "image",
+      src: "/images/projects/rice-paddy-hero.png",
+      alt: "Rice Paddy 60fps 3D workspace displaying terraced paddies, Scout-Bot, Plant-Bot, Inspect-Bot, Owl-Judge, and live quota telemetry",
+      objectPosition: "56% 45%",
+    },
+    galleryImages: [
+      {
+        src: "/images/projects/rice-paddy-hero.png",
+        alt: "Rice Paddy 3D workspace with terraced paddies, live agent crew panel, and task cards",
+        caption: "Live 60fps Three.js workspace rendering active worktree agents, protected test-floor status, and rolling RAM and quota gauges.",
+        aspect: "wide",
+      },
+      {
+        src: "/images/projects/rice-paddy-board.png",
+        alt: "Rice Paddy Task Board showing Queued, Active, Review, Failed, and Shipped columns",
+        caption: "Task Board view tracking queued, active, blind-review, and shipped worktree tasks with automatic PR routing.",
+        aspect: "wide",
+      },
+    ],
+    benchmarks: [
+      {
+        metric: "Verification pipeline",
+        value: "6 isolated stages",
+        baseline: "Unchecked agent loops",
+        note: "Scout, worktree Implementer, Conflict Resolver, zero-LLM Verifier, Blind Judge, Merge Queue",
+      },
+      {
+        metric: "Supported coding CLIs",
+        value: "5 local runners",
+        baseline: "Single-vendor lock-in",
+        note: "claude, codex, pi, opencode, and agy behind one repo-agnostic queue",
+      },
+      {
+        metric: "Quota and memory guardrails",
+        value: "80% token · 85% RAM",
+        baseline: "Unbounded loops",
+        note: "Automatic economy-model fallback and worker throttling via SQLite WAL",
+      },
+      {
+        metric: "Distribution & license",
+        value: "v0.1.0 · Apache 2.0",
+        baseline: "Source-only scripts",
+        note: "macOS DMG desktop release and one-line Linux WebKitGTK installer",
+      },
+    ],
+    liveUrl: "https://github.com/dogeplusplus/rice-paddy/releases/latest",
+    repoUrl: "https://github.com/dogeplusplus/rice-paddy",
+    links: [
+      {
+        label: "View Repository",
+        href: "https://github.com/dogeplusplus/rice-paddy",
+        external: true,
+        primary: true,
+      },
+      {
+        label: "Download v0.1.0 Release",
+        href: "https://github.com/dogeplusplus/rice-paddy/releases/latest",
+        external: true,
+      },
+    ],
+  },
+  {
+    slug: "duo-laguna",
+    index: "03",
     name: "duo-laguna-adapter",
     domain: "Mixed-precision KV-cache policy",
     bayMeta: "53% KV Cache Reduction · Gated Attention",
@@ -214,7 +293,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "cat-alan",
-    index: "03",
+    index: "04",
     name: "cat-alan",
     domain: "Raw-waveform audio ML",
     bayMeta: "24 Stars · PyTorch M5 CNN",
@@ -281,7 +360,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "flashcua",
-    index: "04",
+    index: "05",
     name: "FlashCUA Local",
     domain: "Local Apple Silicon fork",
     bayMeta: "Fork · 7.2px to 1.1px · 60ms MLX",
@@ -355,7 +434,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "thriftattention",
-    index: "05",
+    index: "06",
     name: "ThriftAttention",
     domain: "SM80 CUDA kernel fork",
     bayMeta: "Fork · 97.6% Recovery · SM80 CUDA",
@@ -422,7 +501,7 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "logd-predictor",
-    index: "06",
+    index: "07",
     name: "logd-predictor",
     domain: "Molecular uncertainty ML",
     bayMeta: "ChEMBL logD · Conformal Uncertainty",
