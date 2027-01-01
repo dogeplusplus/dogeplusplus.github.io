@@ -1,0 +1,108 @@
+---
+import Icon from "../../components/Icon.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { rebenchModelRuns } from "../../data/projects";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="ReBench Interactive Report | Albert Chung"
+  description="Interactive evaluation report from research-engineer-bench: 264 offline unit tests, Apple Silicon Metal GPU kernels, and 3-model lab-systems-20 Pareto and flamegraph traces."
+>
+  <SiteHeader active="benchmarks" />
+
+  <main class="rebench-page">
+    <section class="page-banner">
+      <div class="page-shell banner-grid">
+        <div>
+          <a class="back-link" href="/projects/rebench/">
+            <Icon name="arrow-left" size={14} />
+            <span>ReBench system dossier</span>
+          </a>
+          <h1>ReBench Interactive Evaluation Studio</h1>
+          <p class="banner-lead">
+            Deployment-aware ML systems and Apple Silicon Metal GPU kernel evaluation suite. Inspect live leaderboards, Pareto latency-accuracy frontiers, per-task grading traces, and zoomable SVG execution flamegraphs below.
+          </p>
+        </div>
+
+        <div class="banner-actions">
+          <a
+            class="btn btn-primary"
+            href="/artifacts/rebench-report.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Open Standalone Report</span>
+            <Icon name="external" size={14} />
+          </a>
+          <p class="private-note">
+            <Icon name="lock" size={13} />
+            <span>
+              The research-engineer-bench source repository is private. This standalone HTML artifact is sanitized for public review with zero private paths or credentials.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="page-shell suite-strip" aria-label="ReBench evaluation suites">
+        <div class="suite-cell">
+          <span class="suite-val">264</span>
+          <span class="suite-label">Offline unit tests across 66 commits</span>
+        </div>
+        <div class="suite-cell">
+          <span class="suite-val">15 tasks</span>
+          <span class="suite-label">mlx-metal Apple Silicon MSL GPU kernels</span>
+        </div>
+        <div class="suite-cell">
+          <span class="suite-val">12 tasks</span>
+          <span class="suite-label">ai-perf-eng deployment systems suite</span>
+        </div>
+        <div class="suite-cell">
+          <span class="suite-val">3 models</span>
+          <span class="suite-label">lab-systems-20 Pareto & SVG flamegraphs</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band rebench-embed-section" aria-label="Embedded ReBench report">
+      <div class="page-shell">
+        <div class="embed-toolbar">
+          <div class="embed-runs">
+            {rebenchModelRuns.map((run) => (
+              <span class:list={["run-chip", { "run-chip-best": run.shortLabel === "1.5B-4bit" }]}>
+                <span>{run.shortLabel}</span>
+                <strong>{run.meanScorePct}%</strong>
+                <span>{run.meanLatencyS}s</span>
+              </span>
+            ))}
+          </div>
+          <a
+            class="inline-action"
+            href="/artifacts/rebench-report.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Full screen</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        </div>
+
+        <div class="iframe-bay">
+          <span class="bracket bracket-tl" aria-hidden="true"></span>
+          <span class="bracket bracket-tr" aria-hidden="true"></span>
+          <span class="bracket bracket-bl" aria-hidden="true"></span>
+          <span class="bracket bracket-br" aria-hidden="true"></span>
+          <iframe
+            class="rebench-iframe"
+            src="/artifacts/rebench-report.html"
+            title="ReBench interactive evaluation and trace studio report"
+            loading="eager"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</SiteLayout>

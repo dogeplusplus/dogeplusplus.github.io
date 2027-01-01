@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = "Albert Chung | ML Research Engineer",
-  description = "Production-minded ML research engineer with strong MLOps, infrastructure and applied modelling experience.",
+  title = "Albert Chung | Verifiable ML Systems & Scientific AI",
+  description = "ML Research Engineer in London building CUDA/Metal inference systems, local Apple Silicon VLM agents, and computational biology infrastructure.",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -17,9 +17,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8fafc" />
     <link rel="canonical" href={canonical} />
+    <link
+      rel="preload"
+      href="/fonts/wix-madefor-text-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/wix-madefor-text-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -28,7 +50,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
   </head>
   <body>
-    <div class="noise"></div>
     <slot />
   </body>
 </html>

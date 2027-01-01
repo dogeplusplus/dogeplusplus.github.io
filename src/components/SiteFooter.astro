@@ -1,4 +1,15 @@
-<footer class="site-footer">
-  <p>Designed and built by Albert Chung.</p>
-  <p class="mono">London · {new Date().getFullYear()}</p>
+---
+import { profile } from "../data/profile";
+---
+
+<footer class="site-footer-wrap">
+  <div class="page-shell site-footer">
+    <p class="footer-copy">{profile.name} · {profile.role}</p>
+    <div class="footer-links">
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <span class="mono-micro footer-loc">{profile.location} · {new Date().getFullYear()}</span>
+    </div>
+  </div>
 </footer>

@@ -1,155 +1,361 @@
 ---
+import { getCollection } from "astro:content";
+import HeroSpecimenBay from "../components/HeroSpecimenBay.astro";
+import Icon from "../components/Icon.astro";
+import MiniPlot from "../components/MiniPlot.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { profile, publications, upstreamContributions } from "../data/profile";
+import {
+  flagshipProjects,
+  heroBayProjects,
+  supportingProjects,
+} from "../data/projects";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-const projects = [
-  {
-    index: "01",
-    name: "duo-laguna-adapter",
-    type: "LLM inference research",
-    description:
-      "Poolside Laguna Research Hackathon submission with Cameron Wheeler. Adapted DuoAttention to Laguna's gated attention architecture and used learned head importance for a mixed-precision KV-cache policy, reducing cache size by up to 53%.",
-    tags: ["PyTorch", "LLM inference", "KV cache", "Quantization"],
-    url: "https://huggingface.co/poolside-laguna-hackathon/duo-laguna-adapter",
-    repo: "https://github.com/dogeplusplus/duo-attention",
-    featured: true,
-  },
-  {
-    index: "02",
-    name: "bio-agents-mcp",
-    type: "Life science tooling",
-    description:
-      "MCP servers that make protein and small-molecule data available to AI agents, with local Ollama-based testing for a practical research workflow.",
-    tags: ["Python", "MCP", "PDB", "ChEMBL"],
-    url: "https://github.com/dogeplusplus/bio-agents-mcp",
-  },
-  {
-    index: "03",
-    name: "jax-sentiment-analysis",
-    type: "Transformer fundamentals",
-    description:
-      "A from-scratch Transformer implementation in JAX, Flax and Optax, applied to sentiment analysis to explore attention, training loops and model internals directly.",
-    tags: ["JAX", "Flax", "Optax", "Transformers"],
-    url: "https://github.com/dogeplusplus/jax-sentiment-analysis",
-  },
-  {
-    index: "04",
-    name: "group-unet",
-    type: "ML research",
-    description:
-      "An experiment in rotation equivariance: Group Convolution U-Nets evaluated on butterfly segmentation, with tracked model comparisons and a technical write-up.",
-    tags: ["PyTorch", "Group theory", "W&B"],
-    url: "https://github.com/dogeplusplus/group-unet",
-    article: "/writing/equivariance-properties-in-machine-learning/",
-  },
-  {
-    index: "05",
-    name: "flax-u2net",
-    type: "Model implementation",
-    description:
-      "A from-scratch JAX and Flax implementation of U²-Net for salient-object detection, translating a non-trivial vision architecture into a functional ML stack.",
-    tags: ["JAX", "Flax", "Computer vision"],
-    url: "https://github.com/dogeplusplus/flax-u2net",
-  },
-  {
-    index: "06",
-    name: "ball-balancer",
-    type: "Reinforcement learning",
-    description:
-      "Distributed PPO training for Unity ML-Agents' 3D Ball environment. Uses MPI to run parallel environments and accelerate policy learning.",
-    tags: ["PyTorch", "PPO", "MPI", "Unity"],
-    url: "https://github.com/dogeplusplus/ball-balancer",
-  },
-];
-
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
 ---
 
 <SiteLayout>
-  <div class="page-shell">
-    <SiteHeader />
+  <SiteHeader active="home" />
 
-    <main>
-      <section class="hero">
-        <p class="eyebrow">ML Research Engineer · London</p>
-        <h1>
-          ML research<br />
-          <em>engineering.</em>
-        </h1>
-        <div class="hero-intro">
-          <span class="profile-image-frame">
-            <img
-              class="profile-image"
-              src="https://github.com/dogeplusplus.png"
-              alt="Albert Chung"
-              width="88"
-              height="88"
-            />
-          </span>
-          <p class="hero-copy">
-            I am Albert, a production-minded ML research engineer. My background
-            combines applied modelling with strong MLOps and infrastructure
-            experience, mostly in the life sciences. I am interested in hard
-            technical problems across the wider technology sector.
-          </p>
-        </div>
-        <div class="hero-links text-links">
-          <a href="#work">Selected work ↓</a>
-          <a href="https://github.com/dogeplusplus">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/albert-chung-a9b549104">LinkedIn ↗</a>
-        </div>
-      </section>
+  <main>
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="page-shell hero-grid">
+        <div class="hero-copy-col">
+          <p class="hero-meta">ML RESEARCH ENGINEER · LONDON</p>
+          <h1 id="hero-title">{profile.headline}</h1>
+          <p class="hero-bio">{profile.bio}</p>
 
-      <section class="work ruled-section" id="work" aria-labelledby="work-title">
-        <div class="section-heading work-heading">
-          <div>
-            <p class="section-kicker">Selected work</p>
-            <h2 id="work-title">Selected <em>work.</em></h2>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/benchmarks/rebench/">
+              <span>Open ReBench Interactive Report</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://wtreyde.github.io/virtual_labs/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Launch LabForge Replay</span>
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </div>
+
+          <div class="proof-strip" aria-label="Verified research and open-source credentials">
+            <span class="proof-dot" aria-hidden="true"></span>
+            {profile.proofStrip.map((item, i) => (
+              <>
+                {i > 0 && <span class="proof-sep" aria-hidden="true">·</span>}
+                <span>{item}</span>
+              </>
+            ))}
           </div>
         </div>
 
-        <div class="project-grid">
-          {projects.map((project) => (
-            <article class:list={["project-card", { featured: project.featured }]}>
-              <div class="project-top">
-                <p class="mono">{project.index} / {project.type}</p>
+        <HeroSpecimenBay />
+      </div>
+    </section>
+
+    <section class="bay-strip-wrap" aria-label="Primary systems gallery">
+      <div class="page-shell bay-strip">
+        {heroBayProjects.map((project) => (
+          <a class="bay-cell" href={`/projects/${project.slug}/`}>
+            <div class="bay-cell-head">
+              <span class="bay-index">{project.index}</span>
+              <h2 class="bay-title">{project.name}</h2>
+            </div>
+
+            <div class="bay-frame">
+              {project.visual.kind === "image" ? (
+                <img
+                  src={project.visual.src}
+                  alt={project.visual.alt}
+                  style={project.visual.objectPosition ? `object-position: ${project.visual.objectPosition}` : undefined}
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : (
+                <MiniPlot kind={project.visual.kind} />
+              )}
+            </div>
+
+            <div class="bay-meta-row">
+              <span class="bay-meta">{project.bayMeta}</span>
+              <Icon name="arrow-up-right" size={13} class="bay-arrow" />
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-band" id="systems" aria-labelledby="systems-title">
+      <div class="page-shell">
+        <div class="section-head">
+          <div>
+            <h2 id="systems-title">Flagship Systems</h2>
+            <p class="section-lead">
+              Six production and research systems spanning CUDA and Metal inference, autonomous lab simulation, local Apple Silicon agents, and scientific visualization.
+            </p>
+          </div>
+          <a class="inline-action" href="/benchmarks/rebench/">
+            <span>Explore ReBench Report</span>
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+
+        <div class="dossier-list">
+          {flagshipProjects.map((project) => (
+            <article class="dossier-row">
+              <div class="dossier-id">
+                <span class="dossier-index">{project.index}</span>
+                <span class="dossier-domain">{project.domain}</span>
               </div>
-              <h3>{project.name}</h3>
-              <p>{project.description}</p>
-              <ul class="tag-list" aria-label={`${project.name} technologies`}>
-                {project.tags.map((tag) => <li>{tag}</li>)}
-              </ul>
-              <div class="card-links">
-                <a href={project.url}>{project.repo ? "View submission" : "View repository"} <span>↗</span></a>
-                {project.repo && <a href={project.repo}>View fork <span>↗</span></a>}
-                {project.article && <a href={project.article}>Read article <span>→</span></a>}
+
+              <div class="dossier-main">
+                <div class="dossier-title-row">
+                  <h3>
+                    <a href={`/projects/${project.slug}/`}>{project.name}</a>
+                  </h3>
+                  {project.privateRepoNote && (
+                    <span class="badge-private">
+                      <Icon name="lock" size={12} />
+                      <span>Private Repo · Live Report</span>
+                    </span>
+                  )}
+                </div>
+                <p class="dossier-summary">{project.summary}</p>
+                <ul class="tag-row" aria-label={`${project.name} technologies`}>
+                  {project.tags.map((tag) => <li>{tag}</li>)}
+                </ul>
+              </div>
+
+              <div class="dossier-proof">
+                <p class="dossier-metric">{project.bayMeta}</p>
+                <div class="dossier-links">
+                  <a class="link-strong" href={`/projects/${project.slug}/`}>
+                    <span>Case study</span>
+                    <Icon name="arrow-right" size={13} />
+                  </a>
+                  {project.liveUrl && (
+                    <a
+                      class="link-subtle"
+                      href={project.liveUrl}
+                      target={project.liveUrl.startsWith("http") ? "_blank" : undefined}
+                      rel={project.liveUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
+                      <span>{project.slug === "rebench" ? "Interactive report" : project.slug === "duo-laguna" ? "Hugging Face" : "Live replay"}</span>
+                      <Icon name="arrow-up-right" size={13} />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      class="link-subtle"
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>GitHub</span>
+                      <Icon name="arrow-up-right" size={13} />
+                    </a>
+                  )}
+                  {project.paperUrl && (
+                    <a
+                      class="link-subtle"
+                      href={project.paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>arXiv</span>
+                      <Icon name="arrow-up-right" size={13} />
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="writing-callout ruled-section" aria-labelledby="writing-title">
-        <p class="section-kicker">Technical writing</p>
+    <section class="section-band section-silica" id="credentials" aria-labelledby="credentials-title">
+      <div class="page-shell credentials-grid">
+        <div class="cred-col">
+          <div class="section-head-compact">
+            <h2 id="credentials-title">Publications & Upstream Open Source</h2>
+            <a class="inline-action" href="/resume/">
+              <span>Full resume</span>
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
+
+          <div class="cred-group">
+            <h3 class="subhead-mono">NeurIPS Workshop Papers</h3>
+            <ul class="record-list">
+              {publications.map((pub) => (
+                <li class="record-item">
+                  <span class="record-year">{pub.year}</span>
+                  <div>
+                    <p class="record-title">{pub.title}</p>
+                    <p class="record-meta">{pub.venue}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="cred-group">
+            <h3 class="subhead-mono">Merged Upstream Contributions</h3>
+            <ul class="record-list">
+              {upstreamContributions.map((item) => (
+                <li class="record-item">
+                  <span class="record-year">{item.prCount} PR{item.prCount > 1 ? "s" : ""}</span>
+                  <div>
+                    <p class="record-title">
+                      <a href={item.repoUrl} target="_blank" rel="noopener noreferrer">
+                        <span>{item.repo}</span>
+                        <Icon name="arrow-up-right" size={13} />
+                      </a>
+                    </p>
+                    <p class="record-meta">{item.highlights.join(" ")}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="cred-col">
+          <div class="section-head-compact">
+            <h2>Supporting Open-Source Archive</h2>
+            <a class="inline-action" href={profile.github} target="_blank" rel="noopener noreferrer">
+              <span>All repos</span>
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </div>
+
+          <ul class="archive-list">
+            {supportingProjects.map((repo) => (
+              <li class="archive-item">
+                <div class="archive-top">
+                  <a
+                    class="archive-name"
+                    href={repo.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{repo.name}</span>
+                    <Icon name="arrow-up-right" size={13} />
+                  </a>
+                  <div class="archive-badges">
+                    <span class="archive-domain">{repo.domain}</span>
+                    {repo.stars !== undefined && (
+                      <span class="star-pill" aria-label={`${repo.stars} GitHub stars`}>
+                        <Icon name="star" size={12} />
+                        <span>{repo.stars}</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <p class="archive-desc">{repo.description}</p>
+                {repo.articleUrl && (
+                  <a class="archive-article-link" href={repo.articleUrl}>
+                    <span>Read Equivariance technical write-up</span>
+                    <Icon name="arrow-right" size={13} />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="writing" aria-labelledby="writing-title">
+      <div class="page-shell">
+        <div class="section-head">
+          <div>
+            <h2 id="writing-title">Technical Writing</h2>
+            <p class="section-lead">
+              Deep dives into model symmetry, implementation behavior, and empirical evaluation.
+            </p>
+          </div>
+          <a class="inline-action" href="/writing/">
+            <span>All articles</span>
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+
+        <div class="writing-preview-list">
+          {posts.map((post) => (
+            <a class="writing-preview-row" href={`/writing/${post.id}/`}>
+              <span class="writing-date">
+                {post.data.publishedAt.toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </span>
+              <div class="writing-preview-body">
+                <h3>{post.data.title}</h3>
+                <p>{post.data.description}</p>
+              </div>
+              <span class="writing-preview-cta">
+                <span>Read</span>
+                <Icon name="arrow-right" size={14} />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="page-shell contact-grid">
         <div>
-          <h2 id="writing-title">Notes from the workbench.</h2>
-          <p>
-            Longer-form explorations of model behaviour, implementation details
-            and whatever else seems worth understanding properly.
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact-lead">
+            For frontier AI, ML systems, and computational biology engineering roles in London or remote.
           </p>
-          <a class="button-link" href="/writing/">Read the notes <span>→</span></a>
         </div>
-      </section>
 
-      <section class="contact ruled-section" id="contact">
-        <p class="section-kicker">Contact</p>
-        <div class="contact-details">
-          <p>For ML engineering roles and interesting technical problems:</p>
-          <a class="email-link" href="mailto:albertswchung@gmail.com">albertswchung@gmail.com <span>↗</span></a>
+        <div class="contact-actions">
+          <a class="email-cta" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            <span>{profile.email}</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+          <div class="contact-social-row">
+            <a
+              class="btn btn-secondary"
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" size={15} />
+              <span>GitHub</span>
+            </a>
+            <a
+              class="btn btn-secondary"
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="linkedin" size={15} />
+              <span>LinkedIn</span>
+            </a>
+            <a class="btn btn-secondary" href="/resume/">
+              <span>Resume</span>
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <SiteFooter />
-  </div>
+  <SiteFooter />
 </SiteLayout>

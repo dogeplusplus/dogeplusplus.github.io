@@ -1,0 +1,187 @@
+---
+import { rebenchModelRuns } from "../data/projects";
+
+const chartPoints = [
+  {
+    run: rebenchModelRuns[1], // 1.5B-4bit (Pareto optimal)
+    cx: 108,
+    cy: 42,
+    color: "#4338ca",
+    r: 4.6,
+    labelX: 120,
+    labelY: 45,
+    status: "Pareto optimal",
+    accent: true,
+  },
+  {
+    run: rebenchModelRuns[0], // 0.5B-4bit
+    cx: 84,
+    cy: 136,
+    color: "#0284c7",
+    r: 4.2,
+    labelX: 95,
+    labelY: 140,
+    status: "Fastest baseline",
+    accent: false,
+  },
+  {
+    run: rebenchModelRuns[2], // 3B-4bit
+    cx: 218,
+    cy: 100,
+    color: "#475569",
+    r: 4.2,
+    labelX: 180,
+    labelY: 90,
+    status: "Dominated",
+    accent: false,
+  },
+];
+
+const defaultPoint = chartPoints[0];
+---
+
+<aside class="specimen-bay" aria-label="Verified benchmarks and autonomous lab schematic">
+  <span class="bracket bracket-tl" aria-hidden="true"></span>
+  <span class="bracket bracket-tr" aria-hidden="true"></span>
+  <span class="bracket bracket-bl" aria-hidden="true"></span>
+  <span class="bracket bracket-br" aria-hidden="true"></span>
+
+  <div class="specimen-grid">
+    <div class="specimen-pane specimen-chart-pane">
+      <div class="specimen-pane-head">
+        <span class="mono-micro">REBENCH · LAB-SYSTEMS-20</span>
+        <a class="specimen-inline-link" href="/benchmarks/rebench/">Inspect</a>
+      </div>
+
+      <svg
+        class="hero-pareto-svg"
+        viewBox="0 0 264 216"
+        role="img"
+        aria-label="ReBench Pareto frontier comparing Qwen2.5-Coder 0.5B, 1.5B, and 3B 4-bit models by score and latency"
+      >
+        <g stroke="#d4dfe8" stroke-width="0.9">
+          <line x1="36" y1="24" x2="246" y2="24" />
+          <line x1="36" y1="66" x2="246" y2="66" />
+          <line x1="36" y1="108" x2="246" y2="108" />
+          <line x1="36" y1="150" x2="246" y2="150" />
+          <line x1="88" y1="24" x2="88" y2="184" />
+          <line x1="140" y1="24" x2="140" y2="184" />
+          <line x1="192" y1="24" x2="192" y2="184" />
+          <line x1="244" y1="24" x2="244" y2="184" />
+        </g>
+
+        <path d="M36 14V184H252" fill="none" stroke="#8595a6" stroke-width="1.25" />
+        <path d="M33 18L36 13L39 18" fill="none" stroke="#8595a6" stroke-width="1.2" />
+        <path d="M248 181L253 184L248 187" fill="none" stroke="#8595a6" stroke-width="1.2" />
+
+        <line x1="36" y1="42" x2="108" y2="42" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="108" y1="42" x2="108" y2="184" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="36" y1="136" x2="84" y2="136" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="84" y1="136" x2="84" y2="184" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="36" y1="100" x2="218" y2="100" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="218" y1="100" x2="218" y2="184" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+
+        <path
+          d="M84 184 L84 136 L108 42 L244 42"
+          fill="none"
+          stroke="#0284c7"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M84 136 L108 42"
+          fill="none"
+          stroke="#4338ca"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M108 42 L218 100"
+          fill="none"
+          stroke="#94a3b8"
+          stroke-width="1.2"
+          stroke-dasharray="4 3"
+        />
+
+        {chartPoints.map((pt) => (
+          <g
+            class="pareto-node"
+            tabindex="0"
+            role="button"
+            aria-label={`${pt.run.label}: ${pt.run.meanScorePct}% score at ${pt.run.meanLatencyS}s mean latency (${pt.status})`}
+            data-model={pt.run.shortLabel}
+            data-detail={`${pt.run.meanScorePct}% score · ${pt.run.meanLatencyS}s/task · ${pt.status}`}
+          >
+            <circle cx={pt.cx} cy={pt.cy} r="11" fill={pt.color} opacity="0.12" />
+            <circle cx={pt.cx} cy={pt.cy} r={pt.r} fill={pt.color} stroke="#ffffff" stroke-width="1.5" />
+          </g>
+        ))}
+
+        {chartPoints.map((pt) => (
+          <text
+            x={pt.labelX}
+            y={pt.labelY}
+            class:list={["pareto-tag", { "pareto-tag-indigo": pt.accent }]}
+          >
+            {pt.run.shortLabel.replace("-4bit", "")} · {pt.run.meanScorePct}%
+          </text>
+        ))}
+
+        <text x="14" y="102" class="pareto-axis" transform="rotate(-90 14 102)" text-anchor="middle">Score</text>
+        <text x="144" y="204" class="pareto-axis" text-anchor="middle">Latency (s/task)</text>
+      </svg>
+
+      <div class="pareto-readout" data-pareto-readout aria-live="polite">
+        <span class="pareto-dot" aria-hidden="true"></span>
+        <span>
+          {defaultPoint.run.shortLabel}: {defaultPoint.run.meanScorePct}% score · {defaultPoint.run.meanLatencyS}s/task · {defaultPoint.status}
+        </span>
+      </div>
+    </div>
+
+    <div class="specimen-pane specimen-plate-pane">
+      <div class="specimen-pane-head">
+        <span class="mono-micro">LABFORGE · DIGITAL TWIN</span>
+        <a class="specimen-inline-link" href="/projects/labforge/">Dossier</a>
+      </div>
+      <div class="plate-wrap">
+        <img
+          src="/images/plates/hero-lab-isometric.png"
+          alt="Isometric robotic liquid-handling laboratory workstation digital twin schematic"
+          width="1024"
+          height="1024"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="specimen-telemetry">
+    <span>81% vs 66% LabDesignBench</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span>264 Offline Tests</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="verified-label">Verified</span>
+  </div>
+</aside>
+
+<script>
+  const readout = document.querySelector("[data-pareto-readout] span:last-child");
+  const nodes = document.querySelectorAll<SVGGElement>(".pareto-node");
+  if (readout && nodes.length > 0) {
+    const setReadout = (node: SVGGElement) => {
+      const model = node.dataset.model;
+      const detail = node.dataset.detail;
+      if (model && detail) {
+        readout.textContent = `${model}: ${detail}`;
+      }
+    };
+    nodes.forEach((node) => {
+      node.addEventListener("mouseenter", () => setReadout(node));
+      node.addEventListener("focus", () => setReadout(node));
+      node.addEventListener("click", () => setReadout(node));
+    });
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import Icon from "../../components/Icon.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
@@ -17,24 +18,34 @@ const { Content } = await render(post);
 ---
 
 <SiteLayout title={`${post.data.title} | Albert Chung`} description={post.data.description}>
-  <div class="page-shell">
-    <SiteHeader active="writing" />
-    <main class="article-page">
+  <SiteHeader active="writing" />
+
+  <main class="article-page">
+    <div class="page-shell article-shell">
       <header class="article-header">
-        <a class="back-link" href="/writing/">← All notes</a>
-        <p class="eyebrow">
-          {post.data.publishedAt.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" })}
+        <a class="back-link" href="/writing/">
+          <Icon name="arrow-left" size={14} />
+          <span>All writing</span>
+        </a>
+        <p class="article-date">
+          {post.data.publishedAt.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+          })}
         </p>
         <h1>{post.data.title}</h1>
         <p class="article-lede">{post.data.description}</p>
-        <ul class="tag-list">
+        <ul class="tag-row" aria-label="Article topics">
           {post.data.tags.map((tag: string) => <li>{tag}</li>)}
         </ul>
       </header>
+
       <article class="article-body">
         <Content />
       </article>
-    </main>
-    <SiteFooter />
-  </div>
+    </div>
+  </main>
+
+  <SiteFooter />
 </SiteLayout>

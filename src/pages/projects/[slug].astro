@@ -1,0 +1,198 @@
+---
+import Icon from "../../components/Icon.astro";
+import MiniPlot from "../../components/MiniPlot.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { flagshipProjects, type FlagshipProject } from "../../data/projects";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+export function getStaticPaths() {
+  return flagshipProjects.map((project, index) => {
+    const prev = flagshipProjects[(index - 1 + flagshipProjects.length) % flagshipProjects.length];
+    const next = flagshipProjects[(index + 1) % flagshipProjects.length];
+    return {
+      params: { slug: project.slug },
+      props: { project, prev, next },
+    };
+  });
+}
+
+interface Props {
+  project: FlagshipProject;
+  prev: FlagshipProject;
+  next: FlagshipProject;
+}
+
+const { project, prev, next } = Astro.props;
+---
+
+<SiteLayout
+  title={`${project.name} | Albert Chung`}
+  description={`${project.name}: ${project.summary}`}
+>
+  <SiteHeader active="systems" />
+
+  <main class="case-page">
+    <section class="case-hero">
+      <div class="page-shell">
+        <a class="back-link" href="/#systems">
+          <Icon name="arrow-left" size={14} />
+          <span>All flagship systems</span>
+        </a>
+
+        <div class="case-head-grid">
+          <div>
+            <p class="case-meta">
+              <span class="case-index">SYSTEM {project.index}</span>
+              <span aria-hidden="true">·</span>
+              <span>{project.domain}</span>
+            </p>
+            <h1>{project.name}</h1>
+            <p class="case-summary">{project.summary}</p>
+            <ul class="tag-row" aria-label={`${project.name} technologies`}>
+              {project.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </div>
+
+          <div class="case-actions-box">
+            <p class="case-bay-stat">{project.bayMeta}</p>
+            <div class="case-btn-stack">
+              {project.links.map((link) => (
+                <a
+                  class:list={["btn", link.primary ? "btn-primary" : "btn-secondary"]}
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                >
+                  <span>{link.label}</span>
+                  <Icon name={link.external ? "arrow-up-right" : "arrow-right"} size={14} />
+                </a>
+              ))}
+            </div>
+            {project.privateRepoNote && (
+              <p class="private-note">
+                <Icon name="lock" size={13} />
+                <span>{project.privateRepoNote}</span>
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="page-shell case-body-grid">
+        <div class="case-narrative">
+          <h2>Architecture & Engineering</h2>
+          <p>{project.overview}</p>
+
+          <h3>Key Verified Outcomes</h3>
+          <ul class="case-highlights">
+            {project.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="case-telemetry-col">
+          <h2>Measured Benchmarks</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Measured</th>
+                  <th>Baseline / Context</th>
+                </tr>
+              </thead>
+              <tbody>
+                {project.benchmarks.map((row) => (
+                  <tr>
+                    <td>
+                      <div class="metric-name">{row.metric}</div>
+                      <div class="metric-note">{row.note}</div>
+                    </td>
+                    <td class="metric-val">{row.value}</td>
+                    <td class="metric-base">{row.baseline}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band section-silica">
+      <div class="page-shell">
+        <div class="section-head">
+          <h2>Visual Artifacts & Telemetry</h2>
+          {project.slug === "rebench" && (
+            <a class="btn btn-primary" href="/benchmarks/rebench/">
+              <span>Open Full Interactive Report</span>
+              <Icon name="arrow-right" size={14} />
+            </a>
+          )}
+        </div>
+
+        {project.galleryImages.length > 0 ? (
+          <div class:list={["artifact-gallery", { "artifact-gallery-single": project.galleryImages.length === 1 }]}>
+            {project.galleryImages.map((fig) => (
+              <figure class:list={["artifact-figure", fig.aspect === "tall" && "artifact-tall"]}>
+                <div class="artifact-frame">
+                  <img
+                    src={fig.src}
+                    alt={fig.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>{fig.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div class="artifact-plot-panel">
+            {project.visual.kind !== "image" && (
+              <MiniPlot kind={project.visual.kind} compact={false} />
+            )}
+            {project.slug === "rebench" ? (
+              <div class="artifact-plot-caption">
+                <p>
+                  This plot summarizes the live sanitized 3-model lab-systems-20 evaluation run. Open the embedded studio at <a href="/benchmarks/rebench/">/benchmarks/rebench/</a> to inspect per-task traces, category breakdowns, and zoomable SVG flamegraphs.
+                </p>
+              </div>
+            ) : (
+              <div class="artifact-plot-caption">
+                <p>
+                  Selective mixed-precision head routing keeps full precision on critical retrieval heads while compressing streaming KV-cache heads, reducing total KV-cache size by up to 53%.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <nav class="section-band case-pager-wrap" aria-label="Adjacent systems">
+      <div class="page-shell case-pager">
+        <a class="pager-link" href={`/projects/${prev.slug}/`}>
+          <span class="mono-micro">PREVIOUS · {prev.index}</span>
+          <span class="pager-name">
+            <Icon name="arrow-left" size={14} />
+            <span>{prev.name}</span>
+          </span>
+        </a>
+        <a class="pager-link pager-next" href={`/projects/${next.slug}/`}>
+          <span class="mono-micro">NEXT · {next.index}</span>
+          <span class="pager-name">
+            <span>{next.name}</span>
+            <Icon name="arrow-right" size={14} />
+          </span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <SiteFooter />
+</SiteLayout>
