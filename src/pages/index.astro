@@ -1,5 +1,4 @@
 ---
-import { getCollection } from "astro:content";
 import HeroSpecimenBay from "../components/HeroSpecimenBay.astro";
 import Icon from "../components/Icon.astro";
 import MiniPlot from "../components/MiniPlot.astro";
@@ -12,10 +11,6 @@ import {
   supportingProjects,
 } from "../data/projects";
 import SiteLayout from "../layouts/SiteLayout.astro";
-
-const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
-);
 ---
 
 <SiteLayout>
@@ -269,45 +264,6 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-band" id="writing" aria-labelledby="writing-title">
-      <div class="page-shell">
-        <div class="section-head">
-          <div>
-            <h2 id="writing-title">Technical Writing</h2>
-            <p class="section-lead">
-              Deep dives into model symmetry, implementation behavior, and empirical evaluation.
-            </p>
-          </div>
-          <a class="inline-action" href="/writing/">
-            <span>All articles</span>
-            <Icon name="arrow-right" size={14} />
-          </a>
-        </div>
-
-        <div class="writing-preview-list">
-          {posts.map((post) => (
-            <a class="writing-preview-row" href={`/writing/${post.id}/`}>
-              <span class="writing-date">
-                {post.data.publishedAt.toLocaleDateString("en-GB", {
-                  day: "2-digit",
-                  month: "short",
-                  year: "numeric",
-                })}
-              </span>
-              <div class="writing-preview-body">
-                <h3>{post.data.title}</h3>
-                <p>{post.data.description}</p>
-              </div>
-              <span class="writing-preview-cta">
-                <span>Read</span>
-                <Icon name="arrow-right" size={14} />
-              </span>
-            </a>
-          ))}
         </div>
       </div>
     </section>
