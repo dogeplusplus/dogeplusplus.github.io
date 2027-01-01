@@ -159,7 +159,13 @@ const { project, prev, next } = Astro.props;
             {project.slug === "rebench" ? (
               <div class="artifact-plot-caption">
                 <p>
-                  This plot summarizes the live sanitized 3-model lab-systems-20 evaluation run. Open the embedded studio at <a href="/benchmarks/rebench/">/benchmarks/rebench/</a> to inspect per-task traces, category breakdowns, and zoomable SVG flamegraphs.
+                  This plot summarizes the live 3-model lab-systems-20 evaluation run. Open the embedded studio at <a href="/benchmarks/rebench/">/benchmarks/rebench/</a> to inspect per-task traces, category breakdowns, and zoomable SVG flamegraphs.
+                </p>
+              </div>
+            ) : project.slug === "logd-predictor" ? (
+              <div class="artifact-plot-caption">
+                <p>
+                  Split conformal calibration wraps AttentiveFP and GCN point predictions in guaranteed-coverage intervals alongside 100-pass MC Dropout epistemic uncertainty, evaluated on TDC Lipophilicity_AstraZeneca.
                 </p>
               </div>
             ) : (

@@ -31,8 +31,9 @@ Static Astro 6.4.2 website deployed via GitHub Actions to GitHub Pages at `https
 - Existing stack: Astro 6.4.2 (`@astrojs/sitemap`), static output (`npm run build`), zero backend runtime required.
 - Routes to preserve and upgrade: `/` (homepage with flagship projects and proof), `/resume/` (experience, education, publications, upstream OSS contributions), `/writing/` and `/writing/[...slug]/` (technical articles).
 - New capability: dedicated project case study views or rich interactive/visual proof embedded directly on the site (screenshots, benchmark plots, sanitized standalone interactive HTML report from `research-engineer-bench`, live replay link to LabForge).
-- Private repository boundary: `research-engineer-bench` is currently private on GitHub; showcase it with verified screenshots and/or a sanitized standalone interactive HTML report without leaking private paths, credentials, or unpublished internal details unless Albert makes the repo public.
-- Do not include `rice-paddy`, `cantonese-live-translate`, or `personal-finance-dashboard` on the public site (user explicitly selected `research-engineer-bench` as the only private project to include alongside public repos).
+- Private repository boundary: `research-engineer-bench` was scrubbed of personal Tailscale hostnames and published cleanly as a public repository at `https://github.com/dogeplusplus/research-engineer-bench` alongside its embedded interactive HTML report at `/benchmarks/rebench/`.
+- Top-four homepage lead lineup (confirmed by Albert): `research-engineer-bench`, `duo-laguna-adapter`, `cat-alan`, and `FlashCUA Local` (transparently labeled as a local Apple Silicon fork). Supporting flagship systems: `ThriftAttention` (SM80 CUDA kernel fork) and `logd-predictor`. `LabForge` sits under collaborative open-source contributions; `Gradient Atlas` is excluded as non-ML-research work.
+- Do not include `rice-paddy`, `cantonese-live-translate`, `personal-finance-dashboard`, `dnagents`, `bio-hack`, or `gradient-atlas` on the public site.
 - No fabricated metrics, testimonials, or unverified benchmark numbers.
 
 ## Brand Commitments

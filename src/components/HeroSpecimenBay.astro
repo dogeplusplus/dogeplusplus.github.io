@@ -31,7 +31,7 @@ const chartPoints = [
     color: "#475569",
     r: 4.4,
     labelX: 162,
-    labelY: 92,
+    labelY: 90,
     status: "Dominated",
     accent: false,
   },
@@ -40,7 +40,7 @@ const chartPoints = [
 const defaultPoint = chartPoints[0];
 ---
 
-<aside class="specimen-bay" aria-label="Verified benchmarks and autonomous lab schematic">
+<aside class="specimen-bay" aria-label="ReBench Pareto frontier and execution stage flamegraph">
   <span class="bracket bracket-tl" aria-hidden="true"></span>
   <span class="bracket bracket-tr" aria-hidden="true"></span>
   <span class="bracket bracket-bl" aria-hidden="true"></span>
@@ -138,25 +138,52 @@ const defaultPoint = chartPoints[0];
     </div>
 
     <div class="specimen-pane specimen-plate-pane">
-      <div class="plate-wrap">
-        <img
-          src="/images/plates/hero-lab-isometric.png"
-          alt="Isometric robotic liquid-handling laboratory workstation digital twin schematic"
-          width="1024"
-          height="1024"
-          loading="eager"
-          decoding="sync"
-        />
-      </div>
+      <svg
+        class="hero-pareto-svg"
+        viewBox="0 0 264 216"
+        role="img"
+        aria-label="ReBench evaluation execution trace flamegraph across mlx-metal, ai-perf-eng, and lab-systems-20 tracks"
+      >
+        <text x="12" y="24" class="pareto-tag pareto-tag-indigo">EXECUTION TRACE · REBENCH</text>
+
+        <text x="12" y="48" class="pareto-axis">mlx-metal (15 MSL kernels)</text>
+        <rect x="12" y="54" width="240" height="16" rx="3" fill="#ffffff" stroke="#d4dfe8" stroke-width="1" />
+        <rect x="14" y="56" width="94" height="12" rx="2" fill="#4338ca" />
+        <rect x="110" y="56" width="38" height="12" rx="2" fill="#0284c7" />
+        <rect x="150" y="56" width="66" height="12" rx="2" fill="#38bdf8" />
+
+        <text x="12" y="92" class="pareto-axis">ai-perf-eng (12 tasks)</text>
+        <rect x="12" y="98" width="240" height="16" rx="3" fill="#ffffff" stroke="#d4dfe8" stroke-width="1" />
+        <rect x="14" y="100" width="76" height="12" rx="2" fill="#4338ca" />
+        <rect x="92" y="100" width="28" height="12" rx="2" fill="#0284c7" />
+        <rect x="122" y="100" width="54" height="12" rx="2" fill="#38bdf8" />
+
+        <text x="12" y="136" class="pareto-axis">lab-systems-20 (3 models)</text>
+        <rect x="12" y="142" width="240" height="16" rx="3" fill="#ffffff" stroke="#d4dfe8" stroke-width="1" />
+        <rect x="14" y="144" width="118" height="12" rx="2" fill="#4338ca" />
+        <rect x="134" y="144" width="32" height="12" rx="2" fill="#0284c7" />
+        <rect x="168" y="144" width="72" height="12" rx="2" fill="#38bdf8" />
+
+        <g transform="translate(12, 178)">
+          <rect x="0" y="0" width="9" height="9" rx="2" fill="#4338ca" />
+          <text x="14" y="8.5" class="pareto-axis">Generate</text>
+          <rect x="78" y="0" width="9" height="9" rx="2" fill="#0284c7" />
+          <text x="92" y="8.5" class="pareto-axis">Check</text>
+          <rect x="140" y="0" width="9" height="9" rx="2" fill="#38bdf8" />
+          <text x="154" y="8.5" class="pareto-axis">Sandbox Grade</text>
+        </g>
+
+        <text x="12" y="206" class="pareto-axis">Zero-dep Python core · SQLite WAL</text>
+      </svg>
     </div>
   </div>
 
   <div class="specimen-telemetry">
-    <span>81% vs 66% LabDesignBench</span>
-    <span class="sep" aria-hidden="true">·</span>
     <span>264 Offline Tests</span>
     <span class="sep" aria-hidden="true">·</span>
-    <span class="verified-label">Verified</span>
+    <span>15 MLX Metal Tasks</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="verified-label">Open Source</span>
   </div>
 </aside>
 

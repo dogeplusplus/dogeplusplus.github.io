@@ -34,7 +34,7 @@ export const profile = {
   github: "https://github.com/dogeplusplus",
   linkedin: "https://www.linkedin.com/in/albert-chung-a9b549104",
   headline: "Verifiable ML Systems & Scientific AI",
-  bio: "Building CUDA/Metal inference systems, local Apple Silicon VLM agents, and computational biology infrastructure. AbbVie, ex-Peptone, Perspectum, ONI.",
+  bio: "Building ML evaluation suites, quantized CUDA/Metal inference systems, and computational biology models. AbbVie, ex-Peptone, Perspectum, ONI.",
   proofStrip: [
     "NeurIPS MSB '23/'24",
     "MLflow & JAX OSS",
@@ -101,12 +101,12 @@ export const publications: Publication[] = [
   {
     title:
       "Improving Inverse Folding models at Protein Stability Prediction without additional Training or Data",
-    venue: "NeurIPS Machine Learning Structural Biology Workshop",
+    venue: "NeurIPS MLSB Workshop · ProteinMPNN-DDG (+11%) and ESM-IF-DDG (+5%) zero-shot stability",
     year: "2024",
   },
   {
     title: "Optimizing protein language models with Sentence Transformers",
-    venue: "NeurIPS Machine Learning Structural Biology Workshop",
+    venue: "NeurIPS MLSB Workshop · Siamese & triplet fine-tuning for residue and sequence tasks",
     year: "2023",
   },
 ];
@@ -130,6 +130,15 @@ export const upstreamContributions: UpstreamContribution[] = [
     summary: "Merged pull request adding a core neural network utility to jax.nn.",
     highlights: [
       "Implemented jax.nn.standardize with full axis, mean, variance, and epsilon support.",
+    ],
+  },
+  {
+    repo: "WTreyde/virtual_labs (LabForge)",
+    repoUrl: "https://github.com/WTreyde/virtual_labs/pulls?q=is%3Apr+author%3Adogeplusplus+is%3Amerged",
+    prCount: 24,
+    summary: "Collaborative autonomous laboratory digital twin and Monte Carlo verifier with a hosted browser replay demo.",
+    highlights: [
+      "Contributed 24 merged PRs across XChem replay verification, staffing what-ifs, throughput gates, and benchmark calibration (81% vs 66% LabDesignBench).",
     ],
   },
 ];

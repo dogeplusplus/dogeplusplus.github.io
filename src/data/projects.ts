@@ -3,7 +3,8 @@ export type ArtifactVisual =
   | { kind: "chart-calibration" }
   | { kind: "chart-recovery" }
   | { kind: "chart-rebench" }
-  | { kind: "chart-kv" };
+  | { kind: "chart-kv" }
+  | { kind: "chart-conformal" };
 
 export interface ProjectLink {
   label: string;
@@ -92,384 +93,52 @@ export const rebenchModelRuns = [
 
 export const flagshipProjects: FlagshipProject[] = [
   {
-    slug: "labforge",
-    index: "01",
-    name: "LabForge",
-    domain: "Autonomous lab digital twin",
-    bayMeta: "24 PRs · Live Replay",
-    summary:
-      "Digital twin and Monte Carlo verifier for autonomous chemistry and biology labs. Plans equipment layouts, validates throughput under realistic resource contention, and replays full execution traces in the browser.",
-    overview:
-      "LabForge models automated experimental workflows before hardware is purchased. Albert contributed 24 merged pull requests across the simulation kernel, verification runner, and interactive replay viewer. Designs are evaluated against published laboratory bottlenecks and out-of-sample capital cost bands before entering physical buildout.",
-    highlights: [
-      "24 merged pull requests covering simulation throughput modeling, verification scoring, and replay inspection.",
-      "Matches 4 of 4 published laboratory bottlenecks and lands inside 9 of 12 blind out-of-sample cost bands.",
-      "Prioritisation scheduling cuts makespan from 49.8h to 43.9h across 30 of 30 Monte Carlo runs.",
-      "Public browser-based replay demo at wtreyde.github.io/virtual_labs/ lets reviewers inspect live lab runs directly.",
-    ],
-    tags: ["Python", "Digital Twin", "Monte Carlo", "Autonomous Labs", "Simulation"],
-    visual: {
-      kind: "image",
-      src: "/images/projects/labforge-architecture.png",
-      alt: "LabForge digital twin architecture linking planner, layout engine, Monte Carlo simulator, and verifier",
-      objectPosition: "50% 42%",
-    },
-    galleryImages: [
-      {
-        src: "/images/projects/labforge-replay.png",
-        alt: "LabForge XChem replay viewport with equipment floorplan and live throughput panel",
-        caption: "Live replay of an XChem fragment-screening lab run with 410.7 crystals/day planned median throughput and bottleneck telemetry.",
-        aspect: "wide",
-      },
-      {
-        src: "/images/projects/labforge-architecture.png",
-        alt: "LabForge architecture diagram linking planner, digital twin verifier, and case studies",
-        caption: "System architecture pairing autonomous lab planning with Monte Carlo verification and blind cost validation.",
-        aspect: "standard",
-      },
-    ],
-    benchmarks: [
-      {
-        metric: "LabDesignBench pass rate",
-        value: "81%",
-        baseline: "66%",
-        note: "Verified planner + digital twin vs unverified baseline",
-      },
-      {
-        metric: "Calibration Brier score",
-        value: "0.048",
-        baseline: "0.192",
-        note: "Lower is better; 4x reduction in calibration error",
-      },
-      {
-        metric: "Published bottleneck match",
-        value: "4 / 4",
-        baseline: "Published ground truth",
-        note: "Exact match against real autonomous lab case studies",
-      },
-      {
-        metric: "Blind out-of-sample cost band",
-        value: "9 / 12",
-        baseline: "Blind equipment quotes",
-        note: "Capital cost estimates validated without fitting",
-      },
-      {
-        metric: "Prioritisation makespan",
-        value: "43.9h",
-        baseline: "49.8h",
-        note: "Wins in 30 / 30 Monte Carlo runs",
-      },
-      {
-        metric: "Albert's merged PRs",
-        value: "24 PRs",
-        baseline: "WTreyde/virtual_labs",
-        note: "Merged into public upstream repository",
-      },
-    ],
-    liveUrl: "https://wtreyde.github.io/virtual_labs/",
-    repoUrl: "https://github.com/WTreyde/virtual_labs",
-    links: [
-      {
-        label: "Launch LabForge Replay",
-        href: "https://wtreyde.github.io/virtual_labs/",
-        external: true,
-        primary: true,
-      },
-      {
-        label: "View Repository",
-        href: "https://github.com/WTreyde/virtual_labs",
-        external: true,
-      },
-    ],
-  },
-  {
-    slug: "flashcua",
-    index: "02",
-    name: "FlashCUA Local",
-    domain: "Apple Silicon VLM computer use",
-    bayMeta: "7.2px to 1.1px · 60ms Parakeet MLX",
-    summary:
-      "Full local macOS and Apple Silicon port of real-time VLM computer use. Eliminates cloud GPU and Modal dependencies with native SwiftUI, Parakeet MLX voice ASR, calibrated pointer targeting, and Background mode.",
-    overview:
-      "Built as a 33-commit fork (+3,150 / -164 lines) of Pranjal2041/flashcua, FlashCUA Local runs real-time vision-language desktop automation completely on Apple Silicon. It pairs a native macOS app (SwiftUI + ScreenCaptureKit) with a local Python server, Parakeet MLX speech recognition at ~60ms latency, immutable KV-cache prefix compaction for fast multi-turn loops, and non-disruptive Background mode.",
-    highlights: [
-      "33 commits ahead of upstream (+3,150 / -164 lines) with zero Modal or CUDA dependencies.",
-      "Coordinate calibration cuts pointer targeting error from 7.2px to 1.1px across native Retina displays.",
-      "Local Parakeet MLX speech-to-text delivers ~60ms transcription latency with smart pause endpointing.",
-      "Background mode uses macOS AXPress and cursor snap-back with instant mouse yield when the user moves the pointer.",
-      "Immutable KV-cache prefix compaction keeps multi-turn VLM inference latency low on local oMLX / OpenAI-compatible backends.",
-    ],
-    tags: ["Apple Silicon", "MLX", "SwiftUI", "VLM Agents", "macOS Accessibility"],
-    visual: { kind: "chart-calibration" },
-    galleryImages: [
-      {
-        src: "/images/projects/flashcua-overview.png",
-        alt: "FlashCUA.app local macOS interface showing floating pill, menu bar controls, local architecture, and server log",
-        caption: "FlashCUA.app running 100% locally on Apple Silicon with Parakeet MLX ASR and oMLX VLM backend.",
-        aspect: "wide",
-      },
-      {
-        src: "/images/projects/flashcua-drawer.png",
-        alt: "FlashCUA thinking drawer showing live action trace, latency per turn, and reasoning output",
-        caption: "Live reasoning drawer inspecting per-turn TTFT, action execution, and step telemetry.",
-        aspect: "wide",
-      },
-    ],
-    benchmarks: [
-      {
-        metric: "Coordinate calibration error",
-        value: "1.1 px",
-        baseline: "7.2 px",
-        note: "Measured Retina display click accuracy after calibration",
-      },
-      {
-        metric: "Local voice ASR latency",
-        value: "~60 ms",
-        baseline: "Cloud ASR round-trip",
-        note: "On-device Parakeet MLX with smart clause endpointing",
-      },
-      {
-        metric: "Fork engineering delta",
-        value: "33 commits",
-        baseline: "+3,150 / -164 lines",
-        note: "Ahead of Pranjal2041/flashcua upstream",
-      },
-      {
-        metric: "Cloud runtime dependencies",
-        value: "0",
-        baseline: "Modal + CUDA GPU",
-        note: "Runs locally via oMLX, LM Studio, Ollama, or llama.cpp",
-      },
-      {
-        metric: "User control latency",
-        value: "Instant yield",
-        baseline: "Cursor hijack",
-        note: "Background mode uses AXPress + cursor snap-back",
-      },
-    ],
-    repoUrl: "https://github.com/dogeplusplus/FlashCUA",
-    upstreamUrl: "https://github.com/Pranjal2041/flashcua",
-    links: [
-      {
-        label: "View FlashCUA Fork",
-        href: "https://github.com/dogeplusplus/FlashCUA",
-        external: true,
-        primary: true,
-      },
-      {
-        label: "Upstream Repository",
-        href: "https://github.com/Pranjal2041/flashcua",
-        external: true,
-      },
-    ],
-  },
-  {
-    slug: "thriftattention",
-    index: "03",
-    name: "ThriftAttention",
-    domain: "SM80 quantized CUDA kernels",
-    bayMeta: "97.6% Recovery · SM80 CUDA",
-    summary:
-      "SM80 quantized CUDA attention kernels for selective mixed-precision FP4 long-context inference. Recovers 97.6% of the FP16 quality gap at Top-k 10% across 131k token benchmarks.",
-    overview:
-      "Forked from joesharratt1229/ThriftAttention, this work implements SM80 CUDA quantized attention kernels with warp-level shfl_down_sync reductions, automatic GPU architecture detection in the build pipeline, and uneven sequence length verification tests. Selective mixed-precision routing preserves long-context retrieval accuracy while retaining FP4 throughput gains.",
-    highlights: [
-      "Authored SM80 quantized CUDA attention kernels using warp-level shfl_down_sync reductions.",
-      "Added auto-arch CUDA build configuration and uneven-length sequence correctness tests.",
-      "Evaluated across 131k context length on Helmet, Ruler, and LongBench-V1 benchmarks (arXiv:2605.23081).",
-      "Recovers 97.6% of the FP16 quality gap at Top-k 10% budget (0.458 vs 0.469 FP16 and 0.247 FP4).",
-    ],
-    tags: ["CUDA", "SM80", "FP4 Quantization", "Long Context", "PyTorch"],
-    visual: { kind: "chart-recovery" },
-    galleryImages: [
-      {
-        src: "/images/projects/thriftattention-pareto.png",
-        alt: "ThriftAttention Pareto frontier plotting FP16 quality gap recovered against end-to-end speedup over FlashAttention-2",
-        caption: "Quality-speedup Pareto curve from FP4 (SageAttention3) through ThriftAttention Top-k budgets to FlashAttention-2 FP16.",
-        aspect: "standard",
-      },
-    ],
-    benchmarks: [
-      {
-        metric: "FP4 baseline (Table 1)",
-        value: "0.247",
-        baseline: "0.0% recovery",
-        note: "131k context avg across Helmet, Ruler, LongBench-V1",
-      },
-      {
-        metric: "Top-k 5% budget",
-        value: "0.452",
-        baseline: "94.2% recovery",
-        note: "Selective mixed-precision routing on top 5% tokens",
-      },
-      {
-        metric: "Top-k 10% budget",
-        value: "0.458",
-        baseline: "97.6% recovery",
-        note: "Operating sweet spot for quality vs E2E speedup",
-      },
-      {
-        metric: "Top-k 25% budget",
-        value: "0.459",
-        baseline: "96.5% recovery",
-        note: "Near-FP16 fidelity across long-context suites",
-      },
-      {
-        metric: "FP16 reference (FlashAttention-2)",
-        value: "0.469",
-        baseline: "100.0% reference",
-        note: "Full precision benchmark ceiling",
-      },
-    ],
-    repoUrl: "https://github.com/dogeplusplus/ThriftAttention",
-    paperUrl: "https://arxiv.org/abs/2605.23081",
-    links: [
-      {
-        label: "View CUDA Kernels",
-        href: "https://github.com/dogeplusplus/ThriftAttention",
-        external: true,
-        primary: true,
-      },
-      {
-        label: "Read Paper (arXiv:2605.23081)",
-        href: "https://arxiv.org/abs/2605.23081",
-        external: true,
-      },
-    ],
-  },
-  {
-    slug: "gradient-atlas",
-    index: "04",
-    name: "Gradient Atlas",
-    domain: "DEM optimizer cartography",
-    bayMeta: "Topographic DEM · 6 Optimizers",
-    summary:
-      "MIT-licensed scientific visualization engine that runs six numerical optimizers over real-world AWS Terrarium Digital Elevation Model tiles and renders print-grade topographic descent plates.",
-    overview:
-      "Gradient Atlas turns real Earth topography into a laboratory for optimization dynamics. Built with a zero-dependency Python core and an interactive local web studio across 34 commits, it simulates SGD, Momentum, Nesterov Accelerated Gradient, AdaGrad, RMSProp, and Adam over 20 featured global terrains including Ngorongoro Crater.",
-    highlights: [
-      "Zero-dependency Python core paired with an interactive local web studio for parameter exploration.",
-      "Integrates six optimizers: SGD, Momentum, NAG, AdaGrad, RMSProp, and Adam on normalized DEM gradients.",
-      "Fetches real elevation geometry from AWS Terrarium DEM tiles across 20 curated global terrains.",
-      "Exports vector SVG and high-resolution raster cartographic plates under an MIT license (34 commits).",
-    ],
-    tags: ["Python", "Optimization", "DEM Cartography", "Scientific Visualization", "MIT"],
-    visual: {
-      kind: "image",
-      src: "/images/projects/gradient-atlas-ngorongoro.png",
-      alt: "Gradient Atlas sculpted topographic contour rendering of Ngorongoro Crater showing six optimizer trajectories",
-      objectPosition: "50% 35%",
-    },
-    galleryImages: [
-      {
-        src: "/images/projects/gradient-atlas-ngorongoro.png",
-        alt: "Ngorongoro Crater 28-step optimizer descent plate comparing SGD, Momentum, NAG, AdaGrad, RMSProp, and Adam",
-        caption: "Ngorongoro Crater descent plate comparing 6 optimizer update trajectories over real DEM elevation geometry.",
-        aspect: "tall",
-      },
-      {
-        src: "/images/projects/gradient-atlas-ui.png",
-        alt: "Gradient Atlas local web studio interface showing terrain selection and live optimizer parameters",
-        caption: "Local web studio for tuning learning rates, momentum schedules, camera projection, and contour styling.",
-        aspect: "wide",
-      },
-    ],
-    benchmarks: [
-      {
-        metric: "Implemented optimizers",
-        value: "6",
-        baseline: "SGD, Momentum, NAG, AdaGrad, RMSProp, Adam",
-        note: "Shared normalized DEM gradient field",
-      },
-      {
-        metric: "Featured global terrains",
-        value: "20",
-        baseline: "AWS Terrarium DEM tiles",
-        note: "Real-world craters, canyons, and volcanic calderas",
-      },
-      {
-        metric: "Core runtime dependencies",
-        value: "0",
-        baseline: "Pure Python stdlib core",
-        note: "Reproducible renders without heavy build stacks",
-      },
-      {
-        metric: "Repository history",
-        value: "34 commits",
-        baseline: "MIT License",
-        note: "Open-source core + local web studio",
-      },
-    ],
-    repoUrl: "https://github.com/dogeplusplus/gradient-atlas",
-    links: [
-      {
-        label: "View Repository",
-        href: "https://github.com/dogeplusplus/gradient-atlas",
-        external: true,
-        primary: true,
-      },
-    ],
-  },
-  {
     slug: "rebench",
-    index: "05",
+    index: "01",
     name: "research-engineer-bench",
-    domain: "ML systems and Metal GPU evals",
+    domain: "ML systems & GPU eval suite",
     bayMeta: "264 Offline Tests · Interactive Report",
     summary:
-      "Deployment-aware ML systems and Apple Silicon Metal GPU kernel evaluation suite. Tracks accuracy, latency, token budgets, and per-stage execution flamegraphs across local and frontier models.",
+      "Local-first, deployment-aware evaluation suite and web studio for AI research engineering assistants. Evaluates full deployed variants across offline CPU, Apple Silicon Metal GPU (MLX), long-horizon container, and NVIDIA CUDA benchmarks.",
     overview:
-      "research-engineer-bench (rebench) evaluates LLM coding agents on realistic ML engineering tasks rather than synthetic puzzles. Across 66 commits and 264 offline unit tests, it spans ai-perf-eng (12 performance engineering tasks), mlx-metal (15 Apple Silicon MSL GPU kernel tasks), re-horizon, and lab-systems-20. Every run emits a self-contained offline HTML report with leaderboards, Pareto frontiers, and zoomable SVG execution flamegraphs.",
+      "research-engineer-bench measures real ML engineering performance under concrete deployment constraints: checkpoint, quantization, inference engine, agent loop, and tool budget. Built with zero runtime dependencies in core Python and SQLite, it includes 264 offline unit tests, 15 Apple Silicon Metal GPU kernel tasks (mlx-metal), 12 deployment performance tasks (ai-perf-eng), and air-gapped Docker and Modal CUDA sandboxes, emitting standalone offline HTML reports with Pareto frontiers and zoomable SVG execution flamegraphs.",
     highlights: [
-      "66 commits and 264 offline unit tests verifying graders, sandboxes, and telemetry capture without network calls.",
-      "Includes ai-perf-eng (12 tasks) and mlx-metal (15 Apple Silicon Metal Shading Language GPU kernel tasks).",
-      "Generates standalone offline HTML evaluation reports with interactive leaderboards, Pareto charts, and SVG flamegraphs.",
-      "Live sanitized 3-model lab-systems-20 report embedded directly on this site at /benchmarks/rebench/.",
+      "Zero-dependency Python core and SQLite storage backed by 264 offline unit tests across 66 commits.",
+      "Includes mlx-metal (15 Apple Silicon MSL GPU kernel tasks graded on numerical accuracy and Metal speedup) and ai-perf-eng (12 deployment tasks).",
+      "Generates standalone interactive HTML reports with 4-pillar ReBench Index leaderboards, latency-accuracy Pareto charts, and per-stage SVG flamegraphs.",
+      "Sanitized 3-model lab-systems-20 comparison report runs directly in the browser on this site.",
     ],
-    tags: ["ML Evals", "Metal / MLX", "CUDA Perf", "Flamegraphs", "Python"],
+    tags: ["Python", "ML Evals", "Metal / MLX", "CUDA Perf", "Flamegraphs", "SQLite"],
     visual: { kind: "chart-rebench" },
     galleryImages: [],
     benchmarks: [
       {
         metric: "Offline unit test suite",
         value: "264 tests",
-        baseline: "100% offline",
-        note: "Deterministic grader and runner verification across 66 commits",
+        baseline: "Zero runtime core deps",
+        note: "Deterministic offline verification across 66 commits",
       },
       {
-        metric: "mlx-metal GPU kernel suite",
-        value: "15 tasks",
-        baseline: "Apple Silicon MSL",
-        note: "Custom Metal Shading Language kernel authoring and verification",
+        metric: "Apple Silicon Metal GPU suite",
+        value: "15 MSL tasks",
+        baseline: "mlx-metal track",
+        note: "Graded on numerical accuracy and real Metal kernel speedup",
       },
       {
-        metric: "ai-perf-eng systems suite",
+        metric: "lab-systems-20 best variant",
+        value: "22.5% @ 1.46s",
+        baseline: "0.5B: 7.5% · 3B: 15.0%",
+        note: "Qwen2.5-Coder-1.5B-4bit Pareto optimal on 20 systems tasks",
+      },
+      {
+        metric: "Deployment performance track",
         value: "12 tasks",
-        baseline: "ML performance engineering",
-        note: "Deployment-aware throughput, memory, and latency diagnostics",
-      },
-      {
-        metric: "lab-systems-20 (Qwen2.5-Coder-1.5B-4bit)",
-        value: "22.5% score",
-        baseline: "1.46s mean latency",
-        note: "Pareto-optimal local run in the live embedded report",
-      },
-      {
-        metric: "lab-systems-20 (Qwen2.5-Coder-3B-4bit)",
-        value: "15.0% score",
-        baseline: "2.86s mean latency",
-        note: "Slower and lower score than 1.5B in local 4-bit evaluation",
-      },
-      {
-        metric: "lab-systems-20 (Qwen2.5-Coder-0.5B-4bit)",
-        value: "7.5% score",
-        baseline: "1.34s mean latency",
-        note: "Fastest local baseline across 20 lab systems tasks",
+        baseline: "ai-perf-eng + re-horizon",
+        note: "Covers KV-cache serving, DDP throughput, and training forensics",
       },
     ],
     liveUrl: "/benchmarks/rebench/",
-    privateRepoNote:
-      "The research-engineer-bench source repository is currently private. A sanitized, self-contained interactive evaluation report from a real 3-model lab-systems-20 run is published live on this site.",
+    repoUrl: "https://github.com/dogeplusplus/research-engineer-bench",
     links: [
       {
         label: "Open Interactive Report",
@@ -477,7 +146,12 @@ export const flagshipProjects: FlagshipProject[] = [
         primary: true,
       },
       {
-        label: "Open Standalone HTML",
+        label: "View GitHub Repository",
+        href: "https://github.com/dogeplusplus/research-engineer-bench",
+        external: true,
+      },
+      {
+        label: "Standalone HTML File",
         href: "/artifacts/rebench-report.html",
         external: true,
       },
@@ -485,10 +159,10 @@ export const flagshipProjects: FlagshipProject[] = [
   },
   {
     slug: "duo-laguna",
-    index: "06",
+    index: "02",
     name: "duo-laguna-adapter",
     domain: "Mixed-precision KV-cache policy",
-    bayMeta: "53% KV Cache Reduction · Poolside Hackathon",
+    bayMeta: "53% KV Cache Reduction · Gated Attention",
     summary:
       "Poolside Laguna Research Hackathon submission with Cameron Wheeler. Adapted DuoAttention to Laguna's gated attention architecture for a learned mixed-precision KV-cache policy cutting cache memory by up to 53%.",
     overview:
@@ -538,6 +212,269 @@ export const flagshipProjects: FlagshipProject[] = [
       },
     ],
   },
+  {
+    slug: "cat-alan",
+    index: "03",
+    name: "cat-alan",
+    domain: "Raw-waveform audio ML",
+    bayMeta: "24 Stars · PyTorch M5 CNN",
+    summary:
+      "End-to-end raw-waveform audio classification of domestic cat vocalizations across 10 behavioral intents using a PyTorch implementation of the M5 convolutional architecture and Streamlit inference UI.",
+    overview:
+      "cat-alan trains directly on 1D raw audio waveforms rather than hand-engineered spectrograms, implementing the M5 very deep convolutional architecture in PyTorch to classify domestic cat sounds across 10 behavioral classes (Warning, Angry, Defence, Fighting, Happy, Hunting, Mating, Mother Call, Paining, Resting). Data augmentation applies time stretching, pitch shifting, and Gaussian noise, paired with DVC data versioning and a Streamlit app for live audio and video clip inference.",
+    highlights: [
+      "10-class raw-waveform classification using the PyTorch M5 1D CNN architecture.",
+      "Audio augmentation pipeline combining time stretching, pitch shifting, and Gaussian noise.",
+      "Includes reproducible DVC pipeline configuration, unit tests, and an interactive Streamlit inference interface.",
+      "24 GitHub stars from the open-source ML community.",
+    ],
+    tags: ["PyTorch", "1D CNN", "Raw Audio", "DVC", "Streamlit"],
+    visual: {
+      kind: "image",
+      src: "/images/projects/cat-alan-demo.png",
+      alt: "cat-alan Streamlit interface displaying 10-intent probability bars alongside a classified cat audio clip",
+      objectPosition: "62% 52%",
+    },
+    galleryImages: [
+      {
+        src: "/images/projects/cat-alan-demo.png",
+        alt: "cat-alan Streamlit app predicting domestic cat vocalization intent probabilities",
+        caption: "Interactive Streamlit inference interface displaying predicted probabilities across 10 vocalization intents from uploaded audio or video clips.",
+        aspect: "wide",
+      },
+    ],
+    benchmarks: [
+      {
+        metric: "Model architecture",
+        value: "PyTorch M5 1D CNN",
+        baseline: "Spectrogram pipelines",
+        note: "Operates directly on raw 1D audio waveforms",
+      },
+      {
+        metric: "Classification targets",
+        value: "10 vocalization intents",
+        baseline: "Pandeya et al. dataset",
+        note: "Warning, Angry, Defence, Fighting, Happy, Hunting, Mating, Mother Call, Paining, Resting",
+      },
+      {
+        metric: "Audio augmentations",
+        value: "3 waveform transforms",
+        baseline: "Unaugmented audio",
+        note: "Time stretching, pitch shifting, and Gaussian noise injection",
+      },
+      {
+        metric: "Community adoption",
+        value: "24 GitHub stars",
+        baseline: "Public repository",
+        note: "Includes DVC configuration and interactive Streamlit app",
+      },
+    ],
+    repoUrl: "https://github.com/dogeplusplus/cat-alan",
+    links: [
+      {
+        label: "View Repository",
+        href: "https://github.com/dogeplusplus/cat-alan",
+        external: true,
+        primary: true,
+      },
+    ],
+  },
+  {
+    slug: "flashcua",
+    index: "04",
+    name: "FlashCUA Local",
+    domain: "Local Apple Silicon fork",
+    bayMeta: "Fork · 7.2px to 1.1px · 60ms MLX",
+    summary:
+      "Local macOS and Apple Silicon fork of CMU's FlashCUA (33 commits ahead). Eliminates cloud GPU and Modal dependencies with native SwiftUI, Parakeet MLX voice ASR, calibrated pointer targeting, and Background mode.",
+    overview:
+      "Forked from Pranjal2041/flashcua and extended across 33 commits (+3,150 / -164 lines), FlashCUA Local removes Modal, vLLM, PyTorch, and CUDA dependencies so real-time VLM computer use runs locally on Apple Silicon. The fork adds a self-contained FlashCUA.app in SwiftUI and AppKit, an OpenAI-compatible local bridge for oMLX, LM Studio, Ollama, and llama.cpp, immutable KV-cache prefix compaction for fast local TTFT, coordinate calibration cutting pointer error from 7.2px to 1.1px, and AXPress Background mode with instant physical-mouse yield.",
+    highlights: [
+      "33 commits ahead of upstream (+3,150 / -164 lines across 19 files) delivering a zero-cloud Apple Silicon fork.",
+      "Calibrated Qwen4 coordinate mapping reduced targeting error from 7.2px to 1.1px.",
+      "Integrated Parakeet MLX local voice ASR (~60ms latency) and immutable KV-cache prefix compaction.",
+      "Built multi-app Background mode (AXPress with cursor snap-back), instant mouse takeover yield, and a click-through Thinking Drawer excluded from ScreenCaptureKit.",
+    ],
+    tags: ["Apple Silicon", "MLX", "SwiftUI", "VLM Agents", "Fork Contribution"],
+    visual: { kind: "chart-calibration" },
+    galleryImages: [
+      {
+        src: "/images/projects/flashcua-overview.png",
+        alt: "FlashCUA Local architecture and macOS desktop overlay overview",
+        caption: "End-to-end local macOS architecture connecting FlashCUA.app, QUIC transport, local_server.py, and Apple Silicon oMLX inference.",
+        aspect: "wide",
+      },
+      {
+        src: "/images/projects/flashcua-drawer.png",
+        alt: "FlashCUA click-through Thinking Drawer showing live step telemetry and execution state",
+        caption: "Click-through Thinking Drawer excluded from ScreenCaptureKit captures while displaying real-time turn latency and KV-cache prefix status.",
+        aspect: "tall",
+      },
+    ],
+    benchmarks: [
+      {
+        metric: "Coordinate targeting error",
+        value: "1.1px",
+        baseline: "7.2px uncalibrated",
+        note: "6.5x reduction in pointer placement error on macOS Retina displays",
+      },
+      {
+        metric: "Local voice ASR latency",
+        value: "~60ms",
+        baseline: "Cloud speech API",
+        note: "On-device Parakeet MLX speech recognition",
+      },
+      {
+        metric: "Fork engineering delta",
+        value: "33 commits",
+        baseline: "+3,150 / -164 lines",
+        note: "Built atop upstream Pranjal2041/flashcua across 19 files",
+      },
+      {
+        metric: "Cloud runtime dependencies",
+        value: "0 required",
+        baseline: "Modal + vLLM + CUDA",
+        note: "Runs locally via oMLX, LM Studio, Ollama, or llama.cpp",
+      },
+    ],
+    repoUrl: "https://github.com/dogeplusplus/FlashCUA",
+    upstreamUrl: "https://github.com/Pranjal2041/flashcua",
+    links: [
+      {
+        label: "View Fork Repository",
+        href: "https://github.com/dogeplusplus/FlashCUA",
+        external: true,
+        primary: true,
+      },
+      {
+        label: "Upstream FlashCUA",
+        href: "https://github.com/Pranjal2041/flashcua",
+        external: true,
+      },
+    ],
+  },
+  {
+    slug: "thriftattention",
+    index: "05",
+    name: "ThriftAttention",
+    domain: "SM80 CUDA kernel fork",
+    bayMeta: "Fork · 97.6% Recovery · SM80 CUDA",
+    summary:
+      "SM80 quantized CUDA attention kernels contributed on top of ThriftAttention (arXiv:2605.23081) for selective mixed-precision FP4 long-context inference across 131k token benchmarks.",
+    overview:
+      "ThriftAttention recovers nearly full FP16 long-context quality while keeping most attention computation in FP4 precision. On this public fork of joesharratt1229/ThriftAttention, Albert implemented SM80 quantized CUDA attention kernels using warp-level shfl_down_sync reductions, automatic CUDA architecture selection, and non-causal uneven-length correctness tests so the kernels build and validate cleanly on Ampere GPUs alongside SM120.",
+    highlights: [
+      "Implemented SM80 quantized CUDA attention kernels with warp-level shfl_down_sync reductions.",
+      "Added automatic CUDA architecture selection and randomized integer correctness tests for uneven sequence lengths.",
+      "Selective Top-k 10% mixed-precision policy reaches 97.6% average recovery (0.458 vs 0.469 FP16) across Helmet, Ruler, and LongBench-V1.",
+    ],
+    tags: ["CUDA", "SM80", "FP4 Quantization", "Long Context", "Fork Contribution"],
+    visual: { kind: "chart-recovery" },
+    galleryImages: [
+      {
+        src: "/images/projects/thriftattention-pareto.png",
+        alt: "ThriftAttention Pareto frontier plot of NLL recovery versus inference efficiency at 131k context length",
+        caption: "Pareto frontier of NLL recovery versus inference efficiency at 131k context length from ThriftAttention (arXiv:2605.23081).",
+        aspect: "wide",
+      },
+    ],
+    benchmarks: [
+      {
+        metric: "Top-k = 10% average score",
+        value: "0.458 (97.6%)",
+        baseline: "FP16: 0.469 (100%)",
+        note: "Mean across Qwen3-8B, Ministral3-8B, Llama3-8B on Helmet, Ruler, LongBench-V1",
+      },
+      {
+        metric: "Top-k = 5% average score",
+        value: "0.452 (94.2%)",
+        baseline: "Pure FP4: 0.247 (0.0%)",
+        note: "High recovery while keeping 95% of attention in low precision",
+      },
+      {
+        metric: "Top-k = 25% average score",
+        value: "0.459 (96.5%)",
+        baseline: "FP16: 0.469 (100%)",
+        note: "Evaluated up to 131,072-token context length",
+      },
+      {
+        metric: "SM80 kernel support",
+        value: "shfl_down_sync + auto-arch",
+        baseline: "SM120-only upstream",
+        note: "Dense INT8 and packed INT4 CUDA extensions validated on uneven lengths",
+      },
+    ],
+    repoUrl: "https://github.com/dogeplusplus/ThriftAttention",
+    paperUrl: "https://arxiv.org/abs/2605.23081",
+    links: [
+      {
+        label: "View CUDA Fork",
+        href: "https://github.com/dogeplusplus/ThriftAttention",
+        external: true,
+        primary: true,
+      },
+      {
+        label: "Read Paper (arXiv)",
+        href: "https://arxiv.org/abs/2605.23081",
+        external: true,
+      },
+    ],
+  },
+  {
+    slug: "logd-predictor",
+    index: "06",
+    name: "logd-predictor",
+    domain: "Molecular uncertainty ML",
+    bayMeta: "ChEMBL logD · Conformal Uncertainty",
+    summary:
+      "End-to-end pipeline predicting aqueous lipophilicity (logD at pH 7.4) from SMILES strings with AttentiveFP and GCN models, MC Dropout epistemic uncertainty, split conformal intervals, and TDC benchmark evaluation.",
+    overview:
+      "logd-predictor builds scaffold-stratified training splits directly from experimental ChEMBL SQLite measurements and trains molecular graph neural networks (AttentiveFP, GCN) and tree baselines with Hydra configuration, Optuna TPE hyperparameter sweeps, MLflow tracking, and a live Textual TUI. At inference time it produces both MC Dropout epistemic standard deviations and distribution-free split conformal prediction intervals, evaluated against the TDC Lipophilicity_AstraZeneca benchmark.",
+    highlights: [
+      "Automated ChEMBL SQLite extraction, deduplication, and scaffold-stratified dataset splits.",
+      "Pluggable AttentiveFP, GCN, and Random Forest models with MolGraphConv, circular, and RDKit featurizers.",
+      "Dual uncertainty quantification pairing 100-pass MC Dropout epistemic std with guaranteed-coverage split conformal intervals.",
+      "Evaluates trained checkpoints against the public TDC Lipophilicity_AstraZeneca benchmark.",
+    ],
+    tags: ["PyTorch", "GNN", "Conformal Prediction", "ChEMBL", "Hydra", "MLflow"],
+    visual: { kind: "chart-conformal" },
+    galleryImages: [],
+    benchmarks: [
+      {
+        metric: "Model families",
+        value: "AttentiveFP, GCN, RF",
+        baseline: "Hydra + Optuna TPE",
+        note: "20-trial hyperparameter sweeps with MLflow checkpointing",
+      },
+      {
+        metric: "Uncertainty outputs",
+        value: "MC Dropout + Split Conformal",
+        baseline: "Point estimates only",
+        note: "Epistemic std plus calibrated 90% coverage intervals",
+      },
+      {
+        metric: "Data & split hygiene",
+        value: "Scaffold-stratified ChEMBL",
+        baseline: "Random splits",
+        note: "Prevents analog leakage across train, validation, and test",
+      },
+      {
+        metric: "External benchmark",
+        value: "TDC Lipophilicity_AZ",
+        baseline: "OpenADMET evaluation",
+        note: "Automated TDC benchmark evaluation script",
+      },
+    ],
+    repoUrl: "https://github.com/dogeplusplus/logd-predictor",
+    links: [
+      {
+        label: "View Repository",
+        href: "https://github.com/dogeplusplus/logd-predictor",
+        external: true,
+        primary: true,
+      },
+    ],
+  },
 ];
 
 export const supportingProjects: SupportingProject[] = [
@@ -545,53 +482,55 @@ export const supportingProjects: SupportingProject[] = [
     name: "sam-at-home",
     domain: "Computer vision",
     description:
-      "Local Segment Anything (SAM) desktop workflow for fast interactive mask generation without cloud dependencies.",
+      "Gradio interface for running Meta AI's Segment Anything (SAM) locally with promptable keypoint and bounding-box segmentation.",
     stars: 65,
-    tags: ["PyTorch", "SAM", "Vision"],
+    tags: ["PyTorch", "SAM", "Gradio"],
     repoUrl: "https://github.com/dogeplusplus/sam-at-home",
-  },
-  {
-    name: "cat-alan",
-    domain: "Audio ML",
-    description:
-      "Raw-waveform audio classification of domestic cat vocalizations across 10 behavioral intents using a PyTorch M5 architecture.",
-    stars: 24,
-    tags: ["PyTorch", "Audio", "M5 CNN"],
-    repoUrl: "https://github.com/dogeplusplus/cat-alan",
   },
   {
     name: "bio-agents-mcp",
     domain: "Life science tooling",
     description:
-      "MCP servers exposing PDB protein structures and ChEMBL small-molecule data to AI agents with local Ollama testing.",
+      "MCP servers exposing Protein Data Bank and ChEMBL databases to AI agents with a local Ollama and Chainlit testing client.",
     stars: 12,
     tags: ["Python", "MCP", "PDB", "ChEMBL"],
     repoUrl: "https://github.com/dogeplusplus/bio-agents-mcp",
-  },
-  {
-    name: "logd-predictor",
-    domain: "Cheminformatics",
-    description:
-      "ChEMBL logD (pH 7.4) lipophilicity predictor pairing MC Dropout and conformal prediction for calibrated uncertainty intervals.",
-    tags: ["RDKit", "PyTorch", "Conformal Prediction"],
-    repoUrl: "https://github.com/dogeplusplus/logd-predictor",
-  },
-  {
-    name: "chad-medai",
-    domain: "Local agents",
-    description:
-      "Offline UK residential ISP network diagnostics and repair agent built on Cognee, Kuzu graph storage, local oMLX, and Playwright.",
-    tags: ["Cognee", "Kuzu", "oMLX", "Playwright"],
-    repoUrl: "https://github.com/dogeplusplus/chad-medai",
   },
   {
     name: "group-unet",
     domain: "Equivariant vision",
     description:
       "Rotation-equivariant Group Convolution U-Net study on butterfly segmentation with tracked W&B comparisons and technical write-up.",
+    stars: 2,
     tags: ["PyTorch", "Group Theory", "W&B"],
     repoUrl: "https://github.com/dogeplusplus/group-unet",
     articleUrl: "/writing/equivariance-properties-in-machine-learning/",
+  },
+  {
+    name: "jax-model-train-utils",
+    domain: "Training diagnostics",
+    description:
+      "Experimental JAX and Grain utility for detecting NaNs, Infs, and gradient spikes early to halt failing neural network training runs.",
+    tags: ["JAX", "Grain", "Training Stability"],
+    repoUrl: "https://github.com/dogeplusplus/jax-model-train-utils",
+  },
+  {
+    name: "flax-u2net",
+    domain: "Model implementation",
+    description:
+      "From-scratch JAX and Flax implementation of U2-Net for salient object detection.",
+    stars: 3,
+    tags: ["JAX", "Flax", "Vision"],
+    repoUrl: "https://github.com/dogeplusplus/flax-u2net",
+  },
+  {
+    name: "diffusion-mri",
+    domain: "Medical imaging",
+    description:
+      "PyTorch diffusion model trained for synthetic MRI image generation.",
+    stars: 3,
+    tags: ["PyTorch", "Diffusion", "Medical Imaging"],
+    repoUrl: "https://github.com/dogeplusplus/diffusion-mri",
   },
 ];
 

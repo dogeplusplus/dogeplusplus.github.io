@@ -1,6 +1,6 @@
 ---
 interface Props {
-  kind: "chart-calibration" | "chart-recovery" | "chart-rebench" | "chart-kv";
+  kind: "chart-calibration" | "chart-recovery" | "chart-rebench" | "chart-kv" | "chart-conformal";
   compact?: boolean;
 }
 
@@ -112,9 +112,9 @@ const { kind, compact = true } = Astro.props;
     <circle cx="84" cy="74" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1.3" />
     <circle cx="98" cy="28" r="4.4" fill="#4338ca" stroke="#ffffff" stroke-width="1.4" />
     <circle cx="234" cy="52" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1.3" />
-    <text x="108" y="31" class="plot-val plot-val-accent">1.5B · 22.5% · 1.46s</text>
+    <text x="108" y="30" class="plot-val plot-val-accent">1.5B · 22.5%</text>
     <text x="48" y="88" class="plot-val">0.5B · 7.5%</text>
-    <text x="184" y="66" class="plot-val">3B · 15.0% · 2.86s</text>
+    <text x="258" y="72" class="plot-val" text-anchor="end">3B · 15.0%</text>
     <text x="14" y="58" class="plot-axis" transform="rotate(-90 14 58)" text-anchor="middle">Score</text>
     <text x="150" y="112" class="plot-axis" text-anchor="middle">Mean task latency (s)</text>
   </svg>
@@ -147,5 +147,38 @@ const { kind, compact = true } = Astro.props;
     <text x="210" y="74" class="plot-val plot-val-accent" text-anchor="middle">-53% KV</text>
 
     <text x="167" y="109" class="plot-axis" text-anchor="middle">Retrieval + streaming head budget</text>
+  </svg>
+)}
+
+{kind === "chart-conformal" && (
+  <svg
+    class:list={["mini-plot", { "mini-plot-large": !compact }]}
+    viewBox="0 0 280 120"
+    role="img"
+    aria-label="logd-predictor calibrated split conformal 90% prediction band around predicted logD values"
+  >
+    <g stroke="#e2e8f0" stroke-width="0.9">
+      <line x1="38" y1="20" x2="262" y2="20" />
+      <line x1="38" y1="45" x2="262" y2="45" />
+      <line x1="38" y1="70" x2="262" y2="70" />
+      <line x1="38" y1="96" x2="262" y2="96" />
+    </g>
+    <path d="M38 14V96H264" fill="none" stroke="#94a3b8" stroke-width="1.2" />
+    <polygon
+      points="46,78 96,60 148,46 200,32 252,18 252,36 200,50 148,64 96,78 46,94"
+      fill="#0284c7"
+      opacity="0.14"
+    />
+    <path d="M46 86 L96 69 L148 55 L200 41 L252 27" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+    <g fill="#4338ca" stroke="#ffffff" stroke-width="1.2">
+      <circle cx="58" cy="83" r="3" />
+      <circle cx="102" cy="65" r="3" />
+      <circle cx="144" cy="57" r="3" />
+      <circle cx="192" cy="40" r="3" />
+      <circle cx="240" cy="30" r="3" />
+    </g>
+    <text x="160" y="25" class="plot-val plot-val-accent">90% Conformal Band</text>
+    <text x="14" y="58" class="plot-axis" transform="rotate(-90 14 58)" text-anchor="middle">logD</text>
+    <text x="150" y="112" class="plot-axis" text-anchor="middle">Measured vs predicted (pH 7.4)</text>
   </svg>
 )}
