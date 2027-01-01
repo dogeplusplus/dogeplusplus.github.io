@@ -34,7 +34,7 @@ export const profile = {
   github: "https://github.com/dogeplusplus",
   linkedin: "https://www.linkedin.com/in/albert-chung-a9b549104",
   headline: "Verifiable ML Systems & Scientific AI",
-  bio: "Building ML evaluation suites, quantized CUDA/Metal inference systems, and computational biology models. AbbVie, ex-Peptone, Perspectum, ONI.",
+  bio: "I am Albert, a production-minded ML research engineer. My background combines applied modelling with strong MLOps and infrastructure experience, mostly in the life sciences. I am interested in hard technical problems across the wider technology sector.",
   proofStrip: [
     "NeurIPS MSB '23/'24",
     "MLflow & JAX OSS",

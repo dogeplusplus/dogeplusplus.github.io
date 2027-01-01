@@ -26,9 +26,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
       <div class="page-shell hero-grid">
         <div class="hero-copy-col">
           <h1 id="hero-title">{profile.headline}</h1>
-          <p class="hero-bio">
-            <strong>ML Research Engineer in London.</strong> {profile.bio}
-          </p>
+          <p class="hero-bio">{profile.bio}</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="/benchmarks/rebench/">
