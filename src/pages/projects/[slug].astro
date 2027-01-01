@@ -42,12 +42,12 @@ const { project, prev, next } = Astro.props;
 
         <div class="case-head-grid">
           <div>
+            <h1>{project.name}</h1>
             <p class="case-meta">
-              <span class="case-index">SYSTEM {project.index}</span>
+              <span class="case-index">System {project.index}</span>
               <span aria-hidden="true">·</span>
               <span>{project.domain}</span>
             </p>
-            <h1>{project.name}</h1>
             <p class="case-summary">{project.summary}</p>
             <ul class="tag-row" aria-label={`${project.name} technologies`}>
               {project.tags.map((tag) => <li>{tag}</li>)}

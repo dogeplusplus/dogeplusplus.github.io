@@ -2,7 +2,8 @@ export type ArtifactVisual =
   | { kind: "image"; src: string; alt: string; objectPosition?: string }
   | { kind: "chart-calibration" }
   | { kind: "chart-recovery" }
-  | { kind: "chart-rebench" };
+  | { kind: "chart-rebench" }
+  | { kind: "chart-kv" };
 
 export interface ProjectLink {
   label: string;
@@ -109,9 +110,9 @@ export const flagshipProjects: FlagshipProject[] = [
     tags: ["Python", "Digital Twin", "Monte Carlo", "Autonomous Labs", "Simulation"],
     visual: {
       kind: "image",
-      src: "/images/projects/labforge-replay.png",
-      alt: "LabForge XChem fragment screening digital twin replay showing throughput telemetry and equipment utilization",
-      objectPosition: "45% 42%",
+      src: "/images/projects/labforge-architecture.png",
+      alt: "LabForge digital twin architecture linking planner, layout engine, Monte Carlo simulator, and verifier",
+      objectPosition: "50% 42%",
     },
     galleryImages: [
       {
@@ -499,7 +500,7 @@ export const flagshipProjects: FlagshipProject[] = [
       "Co-authored with Cameron Wheeler for the Poolside Laguna Research Hackathon.",
     ],
     tags: ["PyTorch", "KV Cache", "Gated Attention", "Quantization", "LLM Inference"],
-    visual: { kind: "chart-recovery" },
+    visual: { kind: "chart-kv" },
     galleryImages: [],
     benchmarks: [
       {

@@ -500,9 +500,42 @@ p {
   r: 6;
 }
 
+.hero-bio strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pareto-trace-draw {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 0;
+  animation: pareto-trace 820ms var(--ease-out) 1;
+}
+
+@keyframes pareto-trace {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.specimen-bay .bracket {
+  animation: bracket-settle 620ms var(--ease-out) 1;
+}
+
+@keyframes bracket-settle {
+  from {
+    border-color: var(--cyan-fill);
+  }
+  to {
+    border-color: #64748b;
+  }
+}
+
 .pareto-tag {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 500;
   fill: var(--ink-secondary);
 }
@@ -514,7 +547,7 @@ p {
 
 .pareto-axis {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10.5px;
   fill: var(--ink-muted);
 }
 
@@ -702,13 +735,13 @@ p {
 
 .plot-axis {
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 10.5px;
   fill: var(--ink-muted);
 }
 
 .plot-val {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 500;
   fill: var(--ink-secondary);
 }

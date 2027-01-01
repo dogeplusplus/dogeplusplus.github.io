@@ -1,6 +1,6 @@
 ---
 interface Props {
-  kind: "chart-calibration" | "chart-recovery" | "chart-rebench";
+  kind: "chart-calibration" | "chart-recovery" | "chart-rebench" | "chart-kv";
   compact?: boolean;
 }
 
@@ -117,5 +117,35 @@ const { kind, compact = true } = Astro.props;
     <text x="184" y="66" class="plot-val">3B · 15.0% · 2.86s</text>
     <text x="14" y="58" class="plot-axis" transform="rotate(-90 14 58)" text-anchor="middle">Score</text>
     <text x="150" y="112" class="plot-axis" text-anchor="middle">Mean task latency (s)</text>
+  </svg>
+)}
+
+{kind === "chart-kv" && (
+  <svg
+    class:list={["mini-plot", { "mini-plot-large": !compact }]}
+    viewBox="0 0 280 120"
+    role="img"
+    aria-label="Duo-Laguna mixed-precision KV-cache policy reducing KV-cache footprint by up to 53% compared to full dense KV cache"
+  >
+    <g stroke="#e2e8f0" stroke-width="0.9">
+      <line x1="78" y1="22" x2="256" y2="22" />
+      <line x1="78" y1="54" x2="256" y2="54" />
+      <line x1="78" y1="86" x2="256" y2="86" />
+      <line x1="167" y1="18" x2="167" y2="92" />
+      <line x1="256" y1="18" x2="256" y2="92" />
+    </g>
+    <line x1="78" y1="18" x2="78" y2="92" stroke="#94a3b8" stroke-width="1.2" />
+
+    <text x="72" y="42" class="plot-axis" text-anchor="end">Dense KV</text>
+    <rect x="78" y="29" width="178" height="18" rx="3" fill="#cbd5e1" />
+    <text x="250" y="42" class="plot-val" text-anchor="end">100%</text>
+
+    <text x="72" y="74" class="plot-axis" text-anchor="end">Duo-Laguna</text>
+    <rect x="78" y="61" width="56" height="18" rx="3" fill="#4338ca" />
+    <rect x="135" y="61" width="28" height="18" rx="3" fill="#0284c7" />
+    <rect x="165" y="61" width="91" height="18" rx="3" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2" />
+    <text x="210" y="74" class="plot-val plot-val-accent" text-anchor="middle">-53% KV</text>
+
+    <text x="167" y="109" class="plot-axis" text-anchor="middle">Retrieval + streaming head budget</text>
   </svg>
 )}
