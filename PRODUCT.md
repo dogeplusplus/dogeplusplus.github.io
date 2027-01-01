@@ -54,7 +54,7 @@ Static Astro 6.4.2 website deployed via GitHub Actions to GitHub Pages at `https
 - **Supporting public proof:** `bio-agents-mcp` (12 stars), `sam-at-home` (65 stars), `cat-alan` (24 stars), `logd-predictor` (ChEMBL logD pH 7.4 with conformal uncertainty), `chad-medai` (offline KG/Playwright agent).
 - **Upstream open-source contributions:** 3 merged PRs to `mlflow/mlflow` (SageMaker serverless inference, ONNX >2GB external data, run descriptions) and 1 merged PR to `jax-ml/jax` (`jax.nn.standardize`).
 - **Publications:** 2 NeurIPS Machine Learning Structural Biology Workshop papers (2023, 2024).
-- **Career history:** AbbVie (ML Engineer, Oct 2024–Present), Peptone (ML Research Engineer, Nov 2023–Sep 2024), Perspectum (Senior Data Scientist, Oct 2021–Oct 2023), ONI (Deep Learning Engineer, Jun 2018–Jul 2021), MasonBreese (Consultant Data Analyst, Oct 2015–May 2018); MMath 1st, University of Warwick.
+- **Career history:** Relation Therapeutics (ML Research Engineer, Oct 2026–Present), AbbVie (ML Engineer, Oct 2024–Sep 2026), Peptone (ML Research Engineer, Nov 2023–Sep 2024), Perspectum (Senior Data Scientist, Oct 2021–Oct 2023), ONI (Deep Learning Engineer, Jun 2018–Jul 2021), MasonBreese (Consultant Data Analyst, Oct 2015–May 2018); MMath 1st, University of Warwick.
 - **Technical writing:** 1 existing article (`src/content/blog/equivariance-properties-in-machine-learning.md`).
 
 ## Product Principles

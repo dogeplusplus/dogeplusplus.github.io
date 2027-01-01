@@ -68,12 +68,19 @@ export const systemsFocus: FocusArea[] = [
 
 export const careerRoles: CareerRole[] = [
   {
-    company: "AbbVie",
-    role: "Machine Learning Engineer",
-    duration: "Oct 2024 - Present",
+    company: "Relation Therapeutics",
+    role: "Machine Learning Research Engineer",
+    duration: "Oct 2026 - Present",
     bullets: [
       "Built distributed training and inference workflows with fault-tolerant, interruptible training pipelines for bioML foundation models.",
       "Optimized pre-training and inference performance for biological foundation models and debugged GPU hardware and driver failures, including NVIDIA XIDs.",
+    ],
+  },
+  {
+    company: "AbbVie",
+    role: "Machine Learning Engineer",
+    duration: "Oct 2024 - Sep 2026",
+    bullets: [
       "Architected an internal MLOps platform supporting 2,000+ model training experiments with hyperparameter tracking.",
       "Deployed 50+ prescription forecasting models, owning ETL optimization, drift monitoring, and retraining.",
       "Built an agentic LLM system with tool use for marketing analytics, KPI extraction, and data-question answering.",
