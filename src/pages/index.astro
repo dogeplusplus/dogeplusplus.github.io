@@ -4,7 +4,7 @@ import Icon from "../components/Icon.astro";
 import MiniPlot from "../components/MiniPlot.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { profile, publications, upstreamContributions } from "../data/profile";
+import { profile, publications, systemsFocus, upstreamContributions } from "../data/profile";
 import {
   flagshipProjects,
   heroBayProjects,
@@ -83,6 +83,26 @@ import SiteLayout from "../layouts/SiteLayout.astro";
             </div>
           </a>
         ))}
+      </div>
+    </section>
+
+    <section class="focus-band" aria-labelledby="focus-title">
+      <div class="page-shell">
+        <div class="focus-head">
+          <h2 id="focus-title">Systems & BioML Focus</h2>
+          <a class="inline-action" href="/resume/">
+            <span>Experience & Resume</span>
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+        <div class="focus-strip">
+          {systemsFocus.map((item) => (
+            <div class="focus-cell">
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 

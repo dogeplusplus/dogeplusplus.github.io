@@ -25,6 +25,11 @@ export interface UpstreamContribution {
   highlights: string[];
 }
 
+export interface FocusArea {
+  title: string;
+  detail: string;
+}
+
 export const profile = {
   name: "Albert Chung",
   handle: "dogeplusplus",
@@ -33,7 +38,7 @@ export const profile = {
   email: "albertswchung@gmail.com",
   github: "https://github.com/dogeplusplus",
   linkedin: "https://www.linkedin.com/in/albert-chung-a9b549104",
-  headline: "Verifiable ML Systems & Scientific AI",
+  headline: "ML Research Engineering & GPU Systems",
   bio: "I am Albert, a production-minded ML research engineer. My background combines applied modelling with strong MLOps and infrastructure experience, mostly in the life sciences. I am interested in hard technical problems across the wider technology sector.",
   proofStrip: [
     "NeurIPS MSB '23/'24",
@@ -42,12 +47,33 @@ export const profile = {
   ],
 } as const;
 
+export const systemsFocus: FocusArea[] = [
+  {
+    title: "Distributed Training & Inference",
+    detail: "Multi-GPU training and serving pipelines built for throughput and numerical reproducibility.",
+  },
+  {
+    title: "Interruptible Training Pipelines",
+    detail: "Fault-tolerant checkpointing and automated recovery across preemptible GPU compute.",
+  },
+  {
+    title: "BioML Foundation Model Optimization",
+    detail: "Profiling and performance optimization across pre-training and inference for biological foundation models.",
+  },
+  {
+    title: "GPU Failure & XID Debugging",
+    detail: "Root-cause diagnosis of hardware, driver, and collective communication failures, including NVIDIA XID errors.",
+  },
+];
+
 export const careerRoles: CareerRole[] = [
   {
     company: "AbbVie",
     role: "Machine Learning Engineer",
     duration: "Oct 2024 - Present",
     bullets: [
+      "Built distributed training and inference workflows with fault-tolerant, interruptible training pipelines for bioML foundation models.",
+      "Optimized pre-training and inference performance for biological foundation models and debugged GPU hardware and driver failures, including NVIDIA XIDs.",
       "Architected an internal MLOps platform supporting 2,000+ model training experiments with hyperparameter tracking.",
       "Deployed 50+ prescription forecasting models, owning ETL optimization, drift monitoring, and retraining.",
       "Built an agentic LLM system with tool use for marketing analytics, KPI extraction, and data-question answering.",
